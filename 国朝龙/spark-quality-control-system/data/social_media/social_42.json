@@ -1,0 +1,14 @@
+{
+  "id": "social_42",
+  "source": "social_media",
+  "platform": "tieba",
+  "content": "金融消息面平静，等待更多指引",
+  "topic": "金融",
+  "user_id": "user_6992",
+  "timestamp": "2026-01-03T17:06:06.637624",
+  "likes": 40100,
+  "comments": 822,
+  "shares": 3755,
+  "sentiment": "neutral",
+  "sentiment_score": 0.49123828060077934
+}

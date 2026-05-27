@@ -1,0 +1,20 @@
+{
+  "report_time": "2026-01-05T20:09:07.815040",
+  "market_risks": [],
+  "credit_risk": {
+    "type": "credit_risk",
+    "negative_sentiment_ratio": 0.55,
+    "total_analyzed": 100,
+    "negative_count": 55,
+    "risk_level": "high",
+    "timestamp": "2026-01-05T20:09:07.811938"
+  },
+  "liquidity_risk": {
+    "type": "liquidity_risk",
+    "average_volume": 16840813.4,
+    "volume_volatility": 0.8878635258898736,
+    "risk_level": "high",
+    "timestamp": "2026-01-05T20:09:07.815040"
+  },
+  "overall_risk_level": "medium"
+}

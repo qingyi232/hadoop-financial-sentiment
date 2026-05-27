@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风险监控 - 金融市场舆情与投资风险分析系统</title>
+    <link rel="stylesheet" href="/static/css/style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>金融市场舆情与投资风险分析系统</h1>
+            <nav>
+                <a href="/">首页</a>
+                <a href="/sentiment">舆情分析</a>
+                <a href="/risk" class="active">风险监控</a>
+                <a href="/realtime">实时监控</a>
+                <a href="/advanced">高级分析</a>
+            </nav>
+        </header>
+
+        <main>
+            <div class="dashboard-grid">
+                <div class="card full-width">
+                    <h2>风险首页</h2>
+                    <canvas id="riskRadarChart"></canvas>
+                </div>
+
+                <div class="card full-width">
+                    <h2>预警历史时间轴</h2>
+                    <canvas id="alertTimelineChart"></canvas>
+                </div>
+
+                <div class="card full-width">
+                    <h2>关联分析散点图</h2>
+                    <canvas id="correlationScatterChart"></canvas>
+                </div>
+
+                <div class="card">
+                    <h2>风险指标详情</h2>
+                    <div id="riskMetricsDetails" class="risk-metrics-details">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </div>
+
+                <div class="card">
+                    <h2>最新预警</h2>
+                    <div id="latestAlerts" class="latest-alerts">
+                        <div class="loading">加载中...</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+
+        <footer>
+            <p>&copy; 2026 金融市场舆情与投资风险分析系统</p>
+        </footer>
+    </div>
+
+    <script src="/static/js/risk-monitor.js"></script>
+</body>
+</html>

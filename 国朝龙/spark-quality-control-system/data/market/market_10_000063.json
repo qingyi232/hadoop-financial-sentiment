@@ -1,0 +1,12 @@
+{
+  "id": "market_10_000063",
+  "source": "market",
+  "stock_code": "000063",
+  "stock_name": "中兴通讯",
+  "sector": "通信",
+  "price": 24.6,
+  "change": -0.5,
+  "change_percent": -2.05,
+  "volume": 12143738,
+  "timestamp": "2025-11-16T07:09:06.443420"
+}

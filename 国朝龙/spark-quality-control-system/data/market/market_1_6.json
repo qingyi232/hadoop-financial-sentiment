@@ -1,0 +1,11 @@
+{
+  "id": "market_1_6",
+  "source": "market",
+  "stock_code": "600519",
+  "stock_name": "贵州茅台",
+  "price": 9.93,
+  "change": -0.09,
+  "change_percent": -0.9,
+  "volume": 7056993,
+  "timestamp": "2025-12-07T03:39:28.389035"
+}

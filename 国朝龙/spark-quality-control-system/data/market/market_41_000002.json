@@ -1,0 +1,12 @@
+{
+  "id": "market_41_000002",
+  "source": "market",
+  "stock_code": "000002",
+  "stock_name": "万科A",
+  "sector": "房地产",
+  "price": 15.34,
+  "change": -0.07,
+  "change_percent": -0.44,
+  "volume": 9929109,
+  "timestamp": "2025-12-17T05:09:06.551338"
+}

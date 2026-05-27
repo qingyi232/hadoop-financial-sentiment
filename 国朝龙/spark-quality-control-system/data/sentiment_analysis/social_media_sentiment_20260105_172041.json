@@ -1,0 +1,102 @@
+[
+  {
+    "id": "social_0",
+    "content": "关于股票市场的讨论内容示例 0，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.246065",
+    "platform": "weibo",
+    "likes": 100,
+    "comments": 50
+  },
+  {
+    "id": "social_1",
+    "content": "关于股票市场的讨论内容示例 1，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.248075",
+    "platform": "weibo",
+    "likes": 110,
+    "comments": 55
+  },
+  {
+    "id": "social_2",
+    "content": "关于股票市场的讨论内容示例 2，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.248075",
+    "platform": "weibo",
+    "likes": 120,
+    "comments": 60
+  },
+  {
+    "id": "social_3",
+    "content": "关于股票市场的讨论内容示例 3，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.249692",
+    "platform": "weibo",
+    "likes": 130,
+    "comments": 65
+  },
+  {
+    "id": "social_4",
+    "content": "关于股票市场的讨论内容示例 4，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.249692",
+    "platform": "weibo",
+    "likes": 140,
+    "comments": 70
+  },
+  {
+    "id": "social_5",
+    "content": "关于股票市场的讨论内容示例 5，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.250269",
+    "platform": "weibo",
+    "likes": 150,
+    "comments": 75
+  },
+  {
+    "id": "social_6",
+    "content": "关于股票市场的讨论内容示例 6，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.250269",
+    "platform": "weibo",
+    "likes": 160,
+    "comments": 80
+  },
+  {
+    "id": "social_7",
+    "content": "关于股票市场的讨论内容示例 7，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.252274",
+    "platform": "weibo",
+    "likes": 170,
+    "comments": 85
+  },
+  {
+    "id": "social_8",
+    "content": "关于股票市场的讨论内容示例 8，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.252274",
+    "platform": "weibo",
+    "likes": 180,
+    "comments": 90
+  },
+  {
+    "id": "social_9",
+    "content": "关于股票市场的讨论内容示例 9，市场表现良好",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.252974",
+    "platform": "weibo",
+    "likes": 190,
+    "comments": 95
+  }
+]

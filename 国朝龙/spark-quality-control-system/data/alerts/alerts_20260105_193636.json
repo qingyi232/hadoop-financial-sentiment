@@ -1,0 +1,27 @@
+[
+  {
+    "type": "price_anomaly",
+    "stock_code": "000725",
+    "severity": "medium",
+    "message": "000725 价格异常波动: 2.27%",
+    "price": 10.42,
+    "change_percent": 2.27,
+    "timestamp": "2025-12-15T03:39:28.403155"
+  },
+  {
+    "type": "price_anomaly",
+    "stock_code": "600276",
+    "severity": "medium",
+    "message": "600276 价格异常波动: 2.25%",
+    "price": 10.41,
+    "change_percent": 2.25,
+    "timestamp": "2025-12-15T06:39:28.404754"
+  },
+  {
+    "type": "sentiment_anomaly",
+    "severity": "medium",
+    "message": "市场情绪过度乐观: 0.84",
+    "avg_sentiment_score": 0.8416666666666666,
+    "timestamp": "2026-01-05T19:36:36.722392"
+  }
+]

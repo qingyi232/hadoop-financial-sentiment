@@ -1,0 +1,20 @@
+flask==2.3.0
+flask-cors==4.0.0
+werkzeug==2.3.0
+numpy==1.24.3
+pandas==2.0.3
+plotly==5.15.0
+python-dateutil==2.8.2
+pyyaml==6.0.1
+requests==2.31.0
+scikit-learn==1.3.0
+scipy==1.11.1
+pymysql==1.1.0
+# 报告导出依赖
+reportlab==4.0.4
+openpyxl==3.1.2
+# HDFS依赖 (可选)
+hdfs==2.7.3
+# Kafka依赖 (仅完整模式需要，可选)
+# kafka-python==2.0.2
+# confluent-kafka==2.2.0

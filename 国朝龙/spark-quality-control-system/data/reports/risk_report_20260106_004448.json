@@ -1,0 +1,361 @@
+{
+  "report_time": "2026-01-06T00:44:48.201379",
+  "market_risks": [
+    {
+      "stock_code": "000568",
+      "var": 0.057460347209165805,
+      "cvar": 0.06647454370797298,
+      "volatility": 0.7939970465945622,
+      "beta": 1.0,
+      "max_drawdown": 0.06647454370797298,
+      "sharpe_ratio": 0.7712182410392567,
+      "sortino_ratio": Infinity,
+      "market_risk_score": 69.50247266128255,
+      "risk_level": "medium",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "000725",
+      "var": 0.5112217350017663,
+      "cvar": 0.5140913508260446,
+      "volatility": 11.628298623758955,
+      "beta": 1.0,
+      "max_drawdown": 0.5045259647451167,
+      "sharpe_ratio": 2.992481154240638,
+      "sortino_ratio": 116.16016882314321,
+      "market_risk_score": 100,
+      "risk_level": "high",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "000858",
+      "var": 0.8052542098840544,
+      "cvar": 0.8065331518568929,
+      "volatility": 38.22625735256601,
+      "beta": 1.0,
+      "max_drawdown": 0.8065331518568929,
+      "sharpe_ratio": 8.480000293833136,
+      "sortino_ratio": 3179.3964876767996,
+      "market_risk_score": 100,
+      "risk_level": "high",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "002594",
+      "var": 0.044898986110370215,
+      "cvar": 0.04769551951180353,
+      "volatility": 1.0311024693490225,
+      "beta": 1.0,
+      "max_drawdown": 0.06648466356190784,
+      "sharpe_ratio": 2.78174602907159,
+      "sortino_ratio": 12.921978619329147,
+      "market_risk_score": 88.47181726849351,
+      "risk_level": "high",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "000002",
+      "var": 0.3544056486497413,
+      "cvar": 0.3548177083333333,
+      "volatility": 6.990396590246135,
+      "beta": 1.0,
+      "max_drawdown": 0.3614690721649484,
+      "sharpe_ratio": 3.1887102399247884,
+      "sortino_ratio": 434.8335504039568,
+      "market_risk_score": 100,
+      "risk_level": "high",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "600000",
+      "var": 0.07153920619554692,
+      "cvar": 0.07357212003872214,
+      "volatility": 0.8725776858042801,
+      "beta": 1.0,
+      "max_drawdown": 0.07357212003872217,
+      "sharpe_ratio": 3.3553308248981635,
+      "sortino_ratio": 54.43415130653841,
+      "market_risk_score": 76.4277056678274,
+      "risk_level": "high",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "600036",
+      "var": 0.057211616006099766,
+      "cvar": 0.07076350093109868,
+      "volatility": 0.5857148271306356,
+      "beta": 1.0,
+      "max_drawdown": 0.07728119180633164,
+      "sharpe_ratio": -1.2837093087981433,
+      "sortino_ratio": -1.804895148424373,
+      "market_risk_score": 53.8124934330207,
+      "risk_level": "medium",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "300750",
+      "var": 0.030347695606037305,
+      "cvar": 0.034995833829306176,
+      "volatility": 0.5409700296948698,
+      "beta": 1.0,
+      "max_drawdown": 0.03499583382930605,
+      "sharpe_ratio": 3.792330830431671,
+      "sortino_ratio": Infinity,
+      "market_risk_score": 46.42722742022714,
+      "risk_level": "medium",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "601398",
+      "var": 0.09141747403334201,
+      "cvar": 0.10845771144278604,
+      "volatility": 0.6707231008020499,
+      "beta": 1.0,
+      "max_drawdown": 0.12670565302144235,
+      "sharpe_ratio": -8.258010044651868,
+      "sortino_ratio": -9.371225978556764,
+      "market_risk_score": 65.06135683609381,
+      "risk_level": "medium",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "600519",
+      "var": 0.8020723344948294,
+      "cvar": 0.8088958866364889,
+      "volatility": 37.03138835118918,
+      "beta": 1.0,
+      "max_drawdown": 0.8088958866364889,
+      "sharpe_ratio": 12.887439938518055,
+      "sortino_ratio": 2711.2217216419804,
+      "market_risk_score": 100,
+      "risk_level": "high",
+      "timestamp": "2026-01-06T00:44:48.199865"
+    },
+    {
+      "stock_code": "600030",
+      "var": 0.012200010006080689,
+      "cvar": 0.012795275590551257,
+      "volatility": 0.7875019254003837,
+      "beta": 1.0,
+      "max_drawdown": 0.019550342130987438,
+      "sharpe_ratio": 8.031344740869434,
+      "sortino_ratio": 133.86247280693783,
+      "market_risk_score": 64.75968482381957,
+      "risk_level": "medium",
+      "timestamp": "2026-01-06T00:44:48.201379"
+    },
+    {
+      "stock_code": "600031",
+      "var": 0.03537863191347346,
+      "cvar": 0.03916768665850677,
+      "volatility": 0.5447472096983073,
+      "beta": 1.0,
+      "max_drawdown": 0.03916768665850671,
+      "sharpe_ratio": 0.6098708063538459,
+      "sortino_ratio": 1.1046678239862688,
+      "market_risk_score": 47.10486857513019,
+      "risk_level": "medium",
+      "timestamp": "2026-01-06T00:44:48.201379"
+    },
+    {
+      "stock_code": "600276",
+      "var": 0.6696800096876703,
+      "cvar": 0.671916890080429,
+      "volatility": 20.939909219655014,
+      "beta": 1.0,
+      "max_drawdown": 0.675623800383877,
+      "sharpe_ratio": 5.743583085395657,
+      "sortino_ratio": 897.2584682424024,
+      "market_risk_score": 100,
+      "risk_level": "high",
+      "timestamp": "2026-01-06T00:44:48.201379"
+    },
+    {
+      "stock_code": "600887",
+      "var": 0.016236194451015585,
+      "cvar": 0.016377269139700047,
+      "volatility": 0.2162113771487769,
+      "beta": 1.0,
+      "max_drawdown": 0.016377269139700043,
+      "sharpe_ratio": -7.1898243290311195,
+      "sortino_ratio": -138.8281214297843,
+      "market_risk_score": 18.770864394475154,
+      "risk_level": "low",
+      "timestamp": "2026-01-06T00:44:48.201379"
+    },
+    {
+      "stock_code": "601318",
+      "var": 0.0005113921126226584,
+      "cvar": 0.0009675858732464018,
+      "volatility": 0.42194427847364785,
+      "beta": 1.0,
+      "max_drawdown": 0.0009675858732463505,
+      "sharpe_ratio": 11.910682882346224,
+      "sortino_ratio": Infinity,
+      "market_risk_score": 33.842625006484,
+      "risk_level": "low",
+      "timestamp": "2026-01-06T00:44:48.201379"
+    },
+    {
+      "stock_code": "000001",
+      "var": 0.08886422959809008,
+      "cvar": 0.10378273520853543,
+      "volatility": 0.8241417431470818,
+      "beta": 1.0,
+      "max_drawdown": 0.12994350282485856,
+      "sharpe_ratio": -4.283038119490562,
+      "sortino_ratio": -5.484531266556697,
+      "market_risk_score": 77.62625470600382,
+      "risk_level": "high",
+      "timestamp": "2026-01-06T00:44:48.201379"
+    },
+    {
+      "stock_code": "000063",
+      "var": 0.03861333848654668,
+      "cvar": 0.04247990815154992,
+      "volatility": 0.6137989056302934,
+      "beta": 1.0,
+      "max_drawdown": 0.042479908151549874,
+      "sharpe_ratio": -1.6148306705835629,
+      "sortino_ratio": Infinity,
+      "market_risk_score": 52.92710418406296,
+      "risk_level": "medium",
+      "timestamp": "2026-01-06T00:44:48.201379"
+    }
+  ],
+  "credit_risk": {
+    "type": "credit_risk",
+    "negative_sentiment_ratios": {
+      "social_media": 0.04
+    },
+    "overall_negative_ratio": 0.04,
+    "credit_risk_score": 6.0,
+    "risk_level": "low",
+    "timestamp": "2026-01-06T00:44:48.201379"
+  },
+  "liquidity_risk": {
+    "type": "liquidity_risk",
+    "average_volume": 16840813.4,
+    "volume_volatility": 0.8878635258898735,
+    "average_turnover": 0.0,
+    "average_bid_ask_spread": 0.0010000000000000002,
+    "liquidity_risk_score": 68.51454103559495,
+    "risk_level": "medium",
+    "analyzed_period": 30,
+    "timestamp": "2026-01-06T00:44:48.201379"
+  },
+  "operational_risk": {
+    "type": "operational_risk",
+    "operational_risk_score": 25.5,
+    "risk_level": "low",
+    "timestamp": "2026-01-06T00:44:48.201379"
+  },
+  "systemic_risk": {
+    "type": "systemic_risk",
+    "systemic_risk_score": 40.2,
+    "risk_level": "medium",
+    "timestamp": "2026-01-06T00:44:48.201379"
+  },
+  "overall_risk_level": "high",
+  "risk_alerts": [
+    {
+      "alert_id": "stock_000725_20260106004448",
+      "type": "market_risk",
+      "level": "high",
+      "title": "个股 000725 风险水平过高",
+      "description": "个股 000725 风险等级为高风险，建议关注其风险变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    },
+    {
+      "alert_id": "stock_000858_20260106004448",
+      "type": "market_risk",
+      "level": "high",
+      "title": "个股 000858 风险水平过高",
+      "description": "个股 000858 风险等级为高风险，建议关注其风险变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    },
+    {
+      "alert_id": "stock_002594_20260106004448",
+      "type": "market_risk",
+      "level": "high",
+      "title": "个股 002594 风险水平过高",
+      "description": "个股 002594 风险等级为高风险，建议关注其风险变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    },
+    {
+      "alert_id": "stock_000002_20260106004448",
+      "type": "market_risk",
+      "level": "high",
+      "title": "个股 000002 风险水平过高",
+      "description": "个股 000002 风险等级为高风险，建议关注其风险变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    },
+    {
+      "alert_id": "stock_600000_20260106004448",
+      "type": "market_risk",
+      "level": "high",
+      "title": "个股 600000 风险水平过高",
+      "description": "个股 600000 风险等级为高风险，建议关注其风险变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    },
+    {
+      "alert_id": "stock_600519_20260106004448",
+      "type": "market_risk",
+      "level": "high",
+      "title": "个股 600519 风险水平过高",
+      "description": "个股 600519 风险等级为高风险，建议关注其风险变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    },
+    {
+      "alert_id": "stock_600276_20260106004448",
+      "type": "market_risk",
+      "level": "high",
+      "title": "个股 600276 风险水平过高",
+      "description": "个股 600276 风险等级为高风险，建议关注其风险变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    },
+    {
+      "alert_id": "stock_000001_20260106004448",
+      "type": "market_risk",
+      "level": "high",
+      "title": "个股 000001 风险水平过高",
+      "description": "个股 000001 风险等级为高风险，建议关注其风险变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    },
+    {
+      "alert_id": "liquidity_risk_20260106004448",
+      "type": "liquidity_risk",
+      "level": "medium",
+      "title": "medium 流动性风险警报",
+      "description": "当前流动性风险等级为medium风险，建议关注市场流动性变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    },
+    {
+      "alert_id": "systemic_risk_20260106004448",
+      "type": "systemic_risk",
+      "level": "medium",
+      "title": "medium 系统性风险警报",
+      "description": "当前系统性风险等级为medium风险，建议关注宏观经济政策变化。",
+      "timestamp": "2026-01-06T00:44:48.201379",
+      "status": "new"
+    }
+  ],
+  "risk_summary": "本报告生成于 2026-01-06T00:44:48.201379，涵盖了市场风险、信用风险、流动性风险、操作风险和系统性风险五个方面。 当前整体风险等级为 high， 共生成 10 条风险预警。 发现 8 只高风险个股: 000725, 000858, 002594, 000002, 600000, 600519, 600276, 000001。 credit_risk 风险等级为 low。 liquidity_risk 风险等级为 medium。 operational_risk 风险等级为 low。 systemic_risk 风险等级为 medium。",
+  "recommendations": [
+    "1. 立即降低风险资产配置比例，增加现金和低风险资产持有",
+    "2. 对高风险个股进行减仓或平仓操作",
+    "3. 加强实时风险监控，提高风险预警频率",
+    "4. 召开风险评估会议，制定详细的风险应对方案",
+    "5. 保持充足的流动性储备，避免流动性紧张",
+    "6. 关注宏观经济政策变化，做好系统性风险防范"
+  ]
+}

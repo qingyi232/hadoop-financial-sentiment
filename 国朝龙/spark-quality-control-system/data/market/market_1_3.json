@@ -1,0 +1,11 @@
+{
+  "id": "market_1_3",
+  "source": "market",
+  "stock_code": "600036",
+  "stock_name": "招商银行",
+  "price": 9.76,
+  "change": -0.26,
+  "change_percent": -2.67,
+  "volume": 8954010,
+  "timestamp": "2025-12-07T06:39:28.387524"
+}

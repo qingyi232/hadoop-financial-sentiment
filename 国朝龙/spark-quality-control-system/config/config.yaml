@@ -1,0 +1,58 @@
+kafka:
+  bootstrap_servers: localhost:9092
+  topics:
+    social_media: social_media_data
+    news: news_data
+    market_data: market_data
+
+mysql:
+  host: localhost
+  port: 3306
+  user: root
+  password: root
+  database: financial_sentiment
+  charset: utf8mb4
+
+hdfs:
+  namenode: localhost:9000
+  base_path: /financial_sentiment
+  raw_data_path: /financial_sentiment/raw
+  processed_data_path: /financial_sentiment/processed
+  warehouse_path: /financial_sentiment/warehouse
+
+spark:
+  app_name: FinancialSentimentAnalysis
+  master: local[*]
+  executor_memory: 4g
+  driver_memory: 2g
+
+hive:
+  warehouse_dir: /user/hive/warehouse
+  database: financial_sentiment
+
+sentiment:
+  model_path: ./models/sentiment_model.pkl
+  threshold_positive: 0.6
+  threshold_negative: 0.4
+
+risk:
+  var_confidence: 0.95
+  time_horizon: 1
+  volatility_window: 30
+
+api:
+  host: 0.0.0.0
+  port: 8000
+  debug: false
+
+visualization:
+  host: 0.0.0.0
+  port: 8080
+
+realtime:
+  batch_interval: 60
+  alert_threshold: 2.0
+
+logging:
+  level: INFO
+  format: '%(asctime)s - %(name)s - %(levelname)s - %(message)s'

@@ -1,0 +1,11 @@
+{
+  "id": "market_3_1",
+  "source": "market",
+  "stock_code": "000002",
+  "stock_name": "万科A",
+  "price": 9.82,
+  "change": -0.24,
+  "change_percent": -2.4,
+  "volume": 2165845,
+  "timestamp": "2025-12-09T09:39:28.390166"
+}

@@ -1,0 +1,9 @@
+{
+  "id": "alert_24",
+  "type": "price_anomaly",
+  "severity": "high",
+  "description": "价格异常波动",
+  "message": "601398价格异常波动，单日涨跌幅超过5%",
+  "timestamp": "2026-01-05T19:21:06.726955",
+  "resolved": false
+}

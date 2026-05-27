@@ -1,0 +1,27 @@
+[
+  {
+    "type": "volatility_anomaly",
+    "stock_code": "601398",
+    "severity": "high",
+    "message": "601398 波动率过高: 40.20%",
+    "volatility": 0.402,
+    "timestamp": "2025-12-15T07:39:28.403155"
+  },
+  {
+    "type": "sentiment_anomaly",
+    "severity": "medium",
+    "message": "市场情绪过度乐观: 0.84",
+    "avg_sentiment_score": 0.8416666666666666,
+    "timestamp": "2026-01-05T18:40:32.815044"
+  },
+  {
+    "type": "volume_anomaly",
+    "stock_code": "601398",
+    "severity": "high",
+    "message": "601398 成交量异常放大: 4.20倍",
+    "volume": 9121389,
+    "avg_volume": 2172138.9,
+    "volume_ratio": 4.199265986166907,
+    "timestamp": "2025-12-15T07:39:28.403155"
+  }
+]

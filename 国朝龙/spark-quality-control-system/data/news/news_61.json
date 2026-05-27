@@ -1,0 +1,13 @@
+{
+  "id": "news_61",
+  "source": "news",
+  "platform": "上海证券报",
+  "category": "风险提示",
+  "title": "上海证券报经济数据不及预期，市场担忧加剧",
+  "content": "上海证券报报道，风险提示方面，市场呈现经济数据不及预期，市场担忧加剧。分析师认为，当前市场环境下，投资者应保持理性，关注基本面变化，做好风险控制。",
+  "author": "记者_2",
+  "timestamp": "2025-12-27T03:18:06.706842",
+  "url": "https://example.com/news/61",
+  "sentiment": "negative",
+  "sentiment_score": 0.16890129984168734
+}

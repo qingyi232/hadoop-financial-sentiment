@@ -1,0 +1,12 @@
+{
+  "id": "market_41_600000",
+  "source": "market",
+  "stock_code": "600000",
+  "stock_name": "浦发银行",
+  "sector": "金融",
+  "price": 10.25,
+  "change": -0.16,
+  "change_percent": -1.55,
+  "volume": 597045,
+  "timestamp": "2025-12-17T05:09:06.551338"
+}

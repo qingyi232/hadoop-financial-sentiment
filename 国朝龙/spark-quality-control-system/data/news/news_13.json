@@ -1,0 +1,13 @@
+{
+  "id": "news_13",
+  "source": "news",
+  "platform": "上海证券报",
+  "category": "大宗商品",
+  "title": "上海证券报技术面中性，短期方向不明",
+  "content": "上海证券报报道，大宗商品方面，市场呈现技术面中性，短期方向不明。分析师认为，当前市场环境下，投资者应保持理性，关注基本面变化，做好风险控制。",
+  "author": "记者_89",
+  "timestamp": "2025-12-24T08:55:06.694641",
+  "url": "https://example.com/news/13",
+  "sentiment": "neutral",
+  "sentiment_score": 0.4622247305496106
+}

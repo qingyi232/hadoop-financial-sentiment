@@ -1,0 +1,13 @@
+{
+  "id": "news_51",
+  "source": "news",
+  "platform": "上海证券报",
+  "category": "宏观经济",
+  "title": "上海证券报基金发行放缓，市场资金面趋紧",
+  "content": "上海证券报报道，宏观经济方面，市场呈现基金发行放缓，市场资金面趋紧。分析师认为，当前市场环境下，投资者应保持理性，关注基本面变化，做好风险控制。",
+  "author": "记者_95",
+  "timestamp": "2025-12-26T03:11:06.702266",
+  "url": "https://example.com/news/51",
+  "sentiment": "negative",
+  "sentiment_score": 0.3747634833591405
+}

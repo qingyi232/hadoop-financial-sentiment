@@ -1,0 +1,13 @@
+{
+  "id": "news_15",
+  "source": "news",
+  "platform": "证券时报",
+  "category": "财报预告",
+  "title": "证券时报市场观望情绪浓厚，成交量萎缩",
+  "content": "证券时报报道，财报预告方面，市场呈现市场观望情绪浓厚，成交量萎缩。分析师认为，当前市场环境下，投资者应保持理性，关注基本面变化，做好风险控制。",
+  "author": "记者_46",
+  "timestamp": "2025-12-18T05:42:06.696159",
+  "url": "https://example.com/news/15",
+  "sentiment": "neutral",
+  "sentiment_score": 0.5868673458004776
+}

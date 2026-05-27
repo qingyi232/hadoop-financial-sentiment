@@ -1,0 +1,13 @@
+{
+  "id": "news_42",
+  "source": "news",
+  "platform": "界面新闻",
+  "category": "并购重组",
+  "title": "界面新闻技术面中性，短期方向不明",
+  "content": "界面新闻报道，并购重组方面，市场呈现技术面中性，短期方向不明。分析师认为，当前市场环境下，投资者应保持理性，关注基本面变化，做好风险控制。",
+  "author": "记者_30",
+  "timestamp": "2026-01-05T15:17:06.700744",
+  "url": "https://example.com/news/42",
+  "sentiment": "neutral",
+  "sentiment_score": 0.4041324444267622
+}

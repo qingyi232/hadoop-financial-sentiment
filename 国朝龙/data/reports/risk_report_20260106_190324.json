@@ -1,0 +1,37 @@
+{
+  "report_time": "2026-01-06T19:03:24.908906",
+  "market_risks": [],
+  "credit_risk": null,
+  "liquidity_risk": null,
+  "operational_risk": {
+    "type": "operational_risk",
+    "operational_risk_score": 25.5,
+    "risk_level": "low",
+    "timestamp": "2026-01-06T19:03:24.908906"
+  },
+  "systemic_risk": {
+    "type": "systemic_risk",
+    "systemic_risk_score": 40.2,
+    "risk_level": "medium",
+    "timestamp": "2026-01-06T19:03:24.908906"
+  },
+  "overall_risk_level": "low",
+  "risk_alerts": [
+    {
+      "alert_id": "systemic_risk_20260106190324",
+      "type": "systemic_risk",
+      "level": "medium",
+      "title": "medium 系统性风险警报",
+      "description": "当前系统性风险等级为medium风险，建议关注宏观经济政策变化。",
+      "timestamp": "2026-01-06T19:03:24.908906",
+      "status": "new"
+    }
+  ],
+  "risk_summary": "本报告生成于 2026-01-06T19:03:24.908906，涵盖了市场风险、信用风险、流动性风险、操作风险和系统性风险五个方面。 当前整体风险等级为 low， 共生成 1 条风险预警。 operational_risk 风险等级为 low。 systemic_risk 风险等级为 medium。",
+  "recommendations": [
+    "1. 保持当前资产配置比例，适当把握投资机会",
+    "2. 继续加强风险监控，关注市场变化",
+    "3. 定期评估风险状况，适时调整投资策略",
+    "6. 关注宏观经济政策变化，做好系统性风险防范"
+  ]
+}

@@ -1,0 +1,194 @@
+[
+  {
+    "code": "000001",
+    "name": "平安银行",
+    "sector": "金融",
+    "market_cap": 2500
+  },
+  {
+    "code": "000002",
+    "name": "万科A",
+    "sector": "房地产",
+    "market_cap": 1800
+  },
+  {
+    "code": "600000",
+    "name": "浦发银行",
+    "sector": "金融",
+    "market_cap": 2200
+  },
+  {
+    "code": "600036",
+    "name": "招商银行",
+    "sector": "金融",
+    "market_cap": 8000
+  },
+  {
+    "code": "601398",
+    "name": "工商银行",
+    "sector": "金融",
+    "market_cap": 15000
+  },
+  {
+    "code": "000858",
+    "name": "五粮液",
+    "sector": "食品饮料",
+    "market_cap": 6000
+  },
+  {
+    "code": "600519",
+    "name": "贵州茅台",
+    "sector": "食品饮料",
+    "market_cap": 25000
+  },
+  {
+    "code": "000725",
+    "name": "京东方A",
+    "sector": "科技",
+    "market_cap": 1200
+  },
+  {
+    "code": "600276",
+    "name": "恒瑞医药",
+    "sector": "医药",
+    "market_cap": 3500
+  },
+  {
+    "code": "600031",
+    "name": "三一重工",
+    "sector": "机械",
+    "market_cap": 1800
+  },
+  {
+    "code": "000063",
+    "name": "中兴通讯",
+    "sector": "通信",
+    "market_cap": 900
+  },
+  {
+    "code": "600030",
+    "name": "中信证券",
+    "sector": "金融",
+    "market_cap": 3200
+  },
+  {
+    "code": "601318",
+    "name": "中国平安",
+    "sector": "保险",
+    "market_cap": 12000
+  },
+  {
+    "code": "000568",
+    "name": "泸州老窖",
+    "sector": "食品饮料",
+    "market_cap": 2800
+  },
+  {
+    "code": "600887",
+    "name": "伊利股份",
+    "sector": "食品饮料",
+    "market_cap": 2000
+  },
+  {
+    "code": "002594",
+    "name": "比亚迪",
+    "sector": "汽车",
+    "market_cap": 7000
+  },
+  {
+    "code": "300750",
+    "name": "宁德时代",
+    "sector": "新能源",
+    "market_cap": 9000
+  },
+  {
+    "code": "601888",
+    "name": "中国中免",
+    "sector": "消费",
+    "market_cap": 4500
+  },
+  {
+    "code": "000333",
+    "name": "美的集团",
+    "sector": "家电",
+    "market_cap": 4200
+  },
+  {
+    "code": "002415",
+    "name": "海康威视",
+    "sector": "科技",
+    "market_cap": 3800
+  },
+  {
+    "code": "600690",
+    "name": "海尔智家",
+    "sector": "家电",
+    "market_cap": 2100
+  },
+  {
+    "code": "000651",
+    "name": "格力电器",
+    "sector": "家电",
+    "market_cap": 1900
+  },
+  {
+    "code": "601012",
+    "name": "隆基绿能",
+    "sector": "新能源",
+    "market_cap": 3200
+  },
+  {
+    "code": "300015",
+    "name": "爱尔眼科",
+    "sector": "医药",
+    "market_cap": 2800
+  },
+  {
+    "code": "002475",
+    "name": "立讯精密",
+    "sector": "科技",
+    "market_cap": 2600
+  },
+  {
+    "code": "600900",
+    "name": "长江电力",
+    "sector": "公用事业",
+    "market_cap": 5500
+  },
+  {
+    "code": "601319",
+    "name": "中国人保",
+    "sector": "保险",
+    "market_cap": 6800
+  },
+  {
+    "code": "000876",
+    "name": "新希望",
+    "sector": "农业",
+    "market_cap": 1200
+  },
+  {
+    "code": "002460",
+    "name": "赣锋锂业",
+    "sector": "新能源",
+    "market_cap": 1800
+  },
+  {
+    "code": "601919",
+    "name": "中远海控",
+    "sector": "航运",
+    "market_cap": 2900
+  },
+  {
+    "code": "600570",
+    "name": "恒生电子",
+    "sector": "科技",
+    "market_cap": 1400
+  },
+  {
+    "code": "000768",
+    "name": "中航西飞",
+    "sector": "军工",
+    "market_cap": 2200
+  }
+]

@@ -1,0 +1,13 @@
+{
+  "id": "news_39",
+  "source": "news",
+  "platform": "澎湃新闻",
+  "category": "市场动态",
+  "title": "澎湃新闻政策不确定性增加，市场观望情绪浓厚",
+  "content": "澎湃新闻报道，市场动态方面，市场呈现政策不确定性增加，市场观望情绪浓厚。分析师认为，当前市场环境下，投资者应保持理性，关注基本面变化，做好风险控制。",
+  "author": "记者_12",
+  "timestamp": "2026-01-04T23:42:06.700744",
+  "url": "https://example.com/news/39",
+  "sentiment": "negative",
+  "sentiment_score": 0.3442809358068174
+}

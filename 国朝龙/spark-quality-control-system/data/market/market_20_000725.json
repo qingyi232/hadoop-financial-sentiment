@@ -1,0 +1,12 @@
+{
+  "id": "market_20_000725",
+  "source": "market",
+  "stock_code": "000725",
+  "stock_name": "京东方A",
+  "sector": "科技",
+  "price": 20.14,
+  "change": -0.06,
+  "change_percent": -0.28,
+  "volume": 26735358,
+  "timestamp": "2025-11-26T05:09:06.475913"
+}

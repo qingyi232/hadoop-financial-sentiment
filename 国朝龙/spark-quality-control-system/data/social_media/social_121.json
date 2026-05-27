@@ -1,0 +1,14 @@
+{
+  "id": "social_121",
+  "source": "social_media",
+  "platform": "wechat",
+  "content": "牛市利好消息频出，市场情绪高涨",
+  "topic": "牛市",
+  "user_id": "user_8339",
+  "timestamp": "2026-01-05T16:35:06.666914",
+  "likes": 40361,
+  "comments": 13453,
+  "shares": 5299,
+  "sentiment": "positive",
+  "sentiment_score": 0.7064515773994484
+}

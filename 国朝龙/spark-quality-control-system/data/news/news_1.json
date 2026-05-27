@@ -1,0 +1,10 @@
+{
+  "id": "news_1",
+  "source": "news",
+  "platform": "财经新闻",
+  "title": "股票行情最新动态1",
+  "content": "财经新闻内容示例，包含金融市场表现良好1",
+  "author": "author_1",
+  "timestamp": "2026-01-07T20:01:46.198477",
+  "url": "https://example.com/news/1"
+}

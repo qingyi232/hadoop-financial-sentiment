@@ -1,0 +1,102 @@
+[
+  {
+    "id": "mock_0",
+    "content": "测试内容 0 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 0 金融市场动态",
+    "sentiment": "positive",
+    "score": 0.8,
+    "platform": "weibo",
+    "source": "weibo",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  },
+  {
+    "id": "mock_1",
+    "content": "测试内容 1 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 1 金融市场动态",
+    "sentiment": "negative",
+    "score": 0.2,
+    "platform": "news",
+    "source": "news",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  },
+  {
+    "id": "mock_2",
+    "content": "测试内容 2 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 2 金融市场动态",
+    "sentiment": "positive",
+    "score": 0.8,
+    "platform": "weibo",
+    "source": "weibo",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  },
+  {
+    "id": "mock_3",
+    "content": "测试内容 3 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 3 金融市场动态",
+    "sentiment": "negative",
+    "score": 0.2,
+    "platform": "news",
+    "source": "news",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  },
+  {
+    "id": "mock_4",
+    "content": "测试内容 4 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 4 金融市场动态",
+    "sentiment": "positive",
+    "score": 0.8,
+    "platform": "weibo",
+    "source": "weibo",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  },
+  {
+    "id": "mock_5",
+    "content": "测试内容 5 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 5 金融市场动态",
+    "sentiment": "negative",
+    "score": 0.2,
+    "platform": "news",
+    "source": "news",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  },
+  {
+    "id": "mock_6",
+    "content": "测试内容 6 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 6 金融市场动态",
+    "sentiment": "positive",
+    "score": 0.8,
+    "platform": "weibo",
+    "source": "weibo",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  },
+  {
+    "id": "mock_7",
+    "content": "测试内容 7 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 7 金融市场动态",
+    "sentiment": "negative",
+    "score": 0.2,
+    "platform": "news",
+    "source": "news",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  },
+  {
+    "id": "mock_8",
+    "content": "测试内容 8 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 8 金融市场动态",
+    "sentiment": "positive",
+    "score": 0.8,
+    "platform": "weibo",
+    "source": "weibo",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  },
+  {
+    "id": "mock_9",
+    "content": "测试内容 9 茅台股价创新高 平安银行盈利增长 央行降准利好股市",
+    "title": "测试标题 9 金融市场动态",
+    "sentiment": "negative",
+    "score": 0.2,
+    "platform": "news",
+    "source": "news",
+    "timestamp": "2026-01-05T21:15:17.169010"
+  }
+]

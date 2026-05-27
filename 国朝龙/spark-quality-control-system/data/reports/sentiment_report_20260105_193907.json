@@ -1,0 +1,16 @@
+{
+  "report_time": "2026-01-05T19:39:07.425960",
+  "total_analyzed": 200,
+  "sentiment_distribution": {
+    "positive": 14,
+    "neutral": 144,
+    "negative": 42
+  },
+  "sentiment_percentages": {
+    "positive": 7.000000000000001,
+    "neutral": 72.0,
+    "negative": 21.0
+  },
+  "average_sentiment_score": 0.6195833333333334,
+  "trend": "rising"
+}

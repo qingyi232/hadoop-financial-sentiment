@@ -1,0 +1,9 @@
+{
+  "id": "alert_40",
+  "type": "volatility_anomaly",
+  "severity": "medium",
+  "description": "波动率异常",
+  "message": "600519波动率异常，30日波动率超过30%",
+  "timestamp": "2026-01-05T19:54:06.730009",
+  "resolved": false
+}

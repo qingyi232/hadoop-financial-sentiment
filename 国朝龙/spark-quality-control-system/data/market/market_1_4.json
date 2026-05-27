@@ -1,0 +1,11 @@
+{
+  "id": "market_1_4",
+  "source": "market",
+  "stock_code": "601398",
+  "stock_name": "工商银行",
+  "price": 10.37,
+  "change": 0.35,
+  "change_percent": 3.38,
+  "volume": 1883571,
+  "timestamp": "2025-12-07T04:39:28.387524"
+}

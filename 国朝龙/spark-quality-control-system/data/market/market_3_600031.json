@@ -1,0 +1,12 @@
+{
+  "id": "market_3_600031",
+  "source": "market",
+  "stock_code": "600031",
+  "stock_name": "三一重工",
+  "sector": "机械",
+  "price": 7.75,
+  "change": -0.28,
+  "change_percent": -3.64,
+  "volume": 49341214,
+  "timestamp": "2025-11-09T11:09:06.407906"
+}

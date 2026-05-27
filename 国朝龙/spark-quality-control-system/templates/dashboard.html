@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>首页 - 金融市场舆情与投资风险分析系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #3182ce;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --danger-color: #e53e3e;
+            --light-bg: #f7fafc;
+            --dark-text: #2d3748;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        
+        .kpi-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: transform 0.3s, box-shadow 0.3s;
+            cursor: pointer;
+        }
+        
+        .kpi-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .kpi-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .kpi-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .kpi-label {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .kpi-trend {
+            font-size: 0.85rem;
+            margin-top: 10px;
+        }
+        
+        .trend-up {
+            color: var(--success-color);
+        }
+        
+        .trend-down {
+            color: var(--danger-color);
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .time-granularity {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .time-btn {
+            padding: 5px 15px;
+            border: 1px solid var(--accent-color);
+            background: white;
+            color: var(--accent-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .time-btn:hover, .time-btn.active {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .alert-list {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        #alert-list-container {
+            max-height: 360px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-color) #f0f0f0;
+        }
+        
+        #alert-list-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #alert-list-container::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+        
+        #alert-list-container::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+        
+        #alert-list-container::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+        
+        .alert-item {
+            padding: 15px;
+            border-left: 4px solid;
+            margin-bottom: 10px;
+            background: #f7fafc;
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            min-height: 60px;
+        }
+        
+        .alert-high {
+            border-left-color: var(--danger-color);
+        }
+        
+        .alert-medium {
+            border-left-color: var(--warning-color);
+        }
+        
+        .alert-low {
+            border-left-color: var(--success-color);
+        }
+        
+        .alert-content {
+            flex: 1;
+        }
+        
+        .alert-title {
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .alert-time {
+            font-size: 0.85rem;
+            color: #718096;
+        }
+        
+        .alert-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-action {
+            padding: 5px 10px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-handle {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-handle:hover {
+            background: var(--secondary-color);
+        }
+        
+        .btn-ignore {
+            background: #cbd5e0;
+            color: var(--dark-text);
+        }
+        
+        .btn-ignore:hover {
+            background: #a0aec0;
+        }
+        
+        .hot-stock-list {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        #hot-stock-container {
+            max-height: 320px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: var(--accent-color) #f0f0f0;
+        }
+        
+        #hot-stock-container::-webkit-scrollbar {
+            width: 8px;
+        }
+        
+        #hot-stock-container::-webkit-scrollbar-track {
+            background: #f0f0f0;
+            border-radius: 4px;
+        }
+        
+        #hot-stock-container::-webkit-scrollbar-thumb {
+            background: var(--accent-color);
+            border-radius: 4px;
+        }
+        
+        #hot-stock-container::-webkit-scrollbar-thumb:hover {
+            background: var(--secondary-color);
+        }
+        
+        .stock-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            min-height: 50px;
+        }
+        
+        .stock-item:last-child {
+            border-bottom: none;
+        }
+        
+        .stock-code {
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .stock-name {
+            color: #718096;
+            margin-left: 10px;
+        }
+        
+        .stock-change {
+            font-weight: bold;
+        }
+        
+        .change-up {
+            color: var(--success-color);
+        }
+        
+        .change-down {
+            color: var(--danger-color);
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .refresh-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        
+        .refresh-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .refresh-btn:active {
+            transform: scale(0.95);
+        }
+        
+        .refreshing {
+            animation: spin 1s linear infinite;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line me-2"></i>
+                金融市场舆情与投资风险分析系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/sentiment">
+                            <i class="fas fa-comments me-1"></i>舆情监控
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/risk">
+                            <i class="fas fa-exclamation-triangle me-1"></i>风险分析
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alerts">
+                            <i class="fas fa-bell me-1"></i>预警管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports">
+                            <i class="fas fa-file-alt me-1"></i>分析报告
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="mb-4">
+                    <i class="fas fa-tachometer-alt me-2"></i>首页
+                </h3>
+            </div>
+        </div>
+
+        <div class="row" id="kpi-cards">
+            <div class="col-md-3">
+                <div class="kpi-card" onclick="window.location.href='/sentiment'">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-comments"></i>
+                    </div>
+                    <div class="kpi-value" id="sentiment-count">0</div>
+                    <div class="kpi-label">今日舆情总数</div>
+                    <div class="kpi-trend">
+                        <i class="fas fa-arrow-up trend-up"></i>
+                        <span class="trend-up">较昨日 +12%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="kpi-card" onclick="window.location.href='/risk'">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <i class="fas fa-exclamation-triangle"></i>
+                    </div>
+                    <div class="kpi-value" id="risk-score">0</div>
+                    <div class="kpi-label">市场风险指数</div>
+                    <div class="kpi-trend">
+                        <i class="fas fa-arrow-down trend-down"></i>
+                        <span class="trend-down">较昨日 -3.5%</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="kpi-card" onclick="window.location.href='/alerts'">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <i class="fas fa-bell"></i>
+                    </div>
+                    <div class="kpi-value" id="alert-count">0</div>
+                    <div class="kpi-label">待处理预警</div>
+                    <div class="kpi-trend">
+                        <i class="fas fa-arrow-up trend-up"></i>
+                        <span class="trend-up">较昨日 +5</span>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-3">
+                <div class="kpi-card" onclick="window.location.href='/events'">
+                    <div class="kpi-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                        <i class="fas fa-fire"></i>
+                    </div>
+                    <div class="kpi-value" id="event-count">0</div>
+                    <div class="kpi-label">热点事件</div>
+                    <div class="kpi-trend">
+                        <i class="fas fa-minus"></i>
+                        <span>较昨日持平</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-lg-8">
+                <div class="chart-container">
+            <div class="chart-header">
+                <div class="chart-title">
+                    <i class="fas fa-chart-line me-2"></i>风险趋势
+                </div>
+                <div class="time-granularity">
+                    <button class="time-btn" onclick="updateRiskTrend('day')">日</button>
+                    <button class="time-btn" onclick="updateRiskTrend('week')">周</button>
+                    <button class="time-btn active" onclick="updateRiskTrend('month')">月</button>
+                </div>
+            </div>
+            <canvas id="riskTrendChart"></canvas>
+        </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-pie me-2"></i>舆情情感分布
+                        </div>
+                    </div>
+                    <canvas id="sentimentPieChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="row mt-4">
+            <div class="col-lg-6">
+                <div class="alert-list">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-bell me-2"></i>实时预警
+                        </div>
+                    </div>
+                    <div id="alert-list-container">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status"></div>
+                            <p class="mt-2">加载中...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            <div class="col-lg-6">
+                <div class="hot-stock-list">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-fire me-2"></i>热点股票排行
+                        </div>
+                    </div>
+                    <div id="hot-stock-container">
+                        <div class="text-center py-4">
+                            <div class="spinner-border text-primary" role="status"></div>
+                            <p class="mt-2">加载中...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="refresh-btn" onclick="refreshDashboard()" id="refreshBtn">
+        <i class="fas fa-sync-alt"></i>
+    </button>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/dashboard.js"></script>
+</body>
+</html>

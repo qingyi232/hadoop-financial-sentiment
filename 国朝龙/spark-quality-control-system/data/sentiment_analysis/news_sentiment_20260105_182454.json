@@ -1,0 +1,47 @@
+[
+  {
+    "id": "news_0",
+    "title": "财经新闻标题示例 0",
+    "content": "财经新闻内容示例，包含金融市场相关信息 0",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.252974",
+    "source": "财经新闻"
+  },
+  {
+    "id": "news_1",
+    "title": "财经新闻标题示例 1",
+    "content": "财经新闻内容示例，包含金融市场相关信息 1",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.252974",
+    "source": "财经新闻"
+  },
+  {
+    "id": "news_2",
+    "title": "财经新闻标题示例 2",
+    "content": "财经新闻内容示例，包含金融市场相关信息 2",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.253978",
+    "source": "财经新闻"
+  },
+  {
+    "id": "news_3",
+    "title": "财经新闻标题示例 3",
+    "content": "财经新闻内容示例，包含金融市场相关信息 3",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.253978",
+    "source": "财经新闻"
+  },
+  {
+    "id": "news_4",
+    "title": "财经新闻标题示例 4",
+    "content": "财经新闻内容示例，包含金融市场相关信息 4",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T09:15:18.253978",
+    "source": "财经新闻"
+  }
+]

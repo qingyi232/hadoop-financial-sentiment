@@ -1,0 +1,206 @@
+[
+  {
+    "id": "social_90",
+    "content": "保险消息面平静，等待更多指引",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-03T12:15:06.652989",
+    "platform": "douyin",
+    "likes": 17857,
+    "comments": 16542,
+    "entities": {
+      "stocks": [],
+      "financials": [],
+      "industries": [
+        "保险"
+      ],
+      "events": []
+    },
+    "events": []
+  },
+  {
+    "id": "social_91",
+    "content": "新能源市场观望，等待突破",
+    "sentiment": "very_positive",
+    "score": 1.0,
+    "timestamp": "2026-01-04T12:27:06.654514",
+    "platform": "douyin",
+    "likes": 2967,
+    "comments": 12007,
+    "entities": {
+      "stocks": [],
+      "financials": [],
+      "industries": [
+        "新能源"
+      ],
+      "events": []
+    },
+    "events": []
+  },
+  {
+    "id": "social_92",
+    "content": "银行消息面平静，等待更多指引",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-05T17:52:06.654514",
+    "platform": "douyin",
+    "likes": 33904,
+    "comments": 19507,
+    "entities": {
+      "stocks": [],
+      "financials": [],
+      "industries": [
+        "银行"
+      ],
+      "events": []
+    },
+    "events": []
+  },
+  {
+    "id": "social_93",
+    "content": "消费技术面中性，维持震荡",
+    "sentiment": "very_positive",
+    "score": 1.0,
+    "timestamp": "2026-01-02T15:46:06.654514",
+    "platform": "weibo",
+    "likes": 7161,
+    "comments": 13938,
+    "entities": {
+      "stocks": [],
+      "financials": [],
+      "industries": [
+        "消费"
+      ],
+      "events": [
+        {
+          "type": "市场波动",
+          "keyword": "震荡"
+        }
+      ]
+    },
+    "events": [
+      {
+        "type": "市场波动",
+        "keyword": "震荡",
+        "timestamp": "2026-01-06T00:42:20.585146"
+      }
+    ]
+  },
+  {
+    "id": "social_94",
+    "content": "券商市场观望，等待突破",
+    "sentiment": "very_positive",
+    "score": 1.0,
+    "timestamp": "2026-01-04T06:08:06.654514",
+    "platform": "zhihu",
+    "likes": 17476,
+    "comments": 9985,
+    "entities": {
+      "stocks": [],
+      "financials": [],
+      "industries": [],
+      "events": []
+    },
+    "events": []
+  },
+  {
+    "id": "social_95",
+    "content": "房地产市场观望，等待突破",
+    "sentiment": "very_positive",
+    "score": 1.0,
+    "timestamp": "2026-01-03T01:00:06.656037",
+    "platform": "weibo",
+    "likes": 2976,
+    "comments": 13473,
+    "entities": {
+      "stocks": [],
+      "financials": [],
+      "industries": [
+        "地产"
+      ],
+      "events": []
+    },
+    "events": []
+  },
+  {
+    "id": "social_96",
+    "content": "元宇宙多空博弈，观望为主",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2025-12-31T00:17:06.656037",
+    "platform": "tieba",
+    "likes": 41516,
+    "comments": 6575,
+    "entities": {
+      "stocks": [],
+      "financials": [],
+      "industries": [],
+      "events": []
+    },
+    "events": []
+  },
+  {
+    "id": "social_97",
+    "content": "上涨突破关键阻力位，前景乐观",
+    "sentiment": "very_positive",
+    "score": 1.0,
+    "timestamp": "2025-12-31T15:35:06.656037",
+    "platform": "weibo",
+    "likes": 14037,
+    "comments": 14151,
+    "entities": {
+      "stocks": [],
+      "financials": [],
+      "industries": [],
+      "events": []
+    },
+    "events": []
+  },
+  {
+    "id": "social_98",
+    "content": "下跌利空消息频出，建议谨慎",
+    "sentiment": "very_negative",
+    "score": 1.0,
+    "timestamp": "2026-01-03T17:03:06.656037",
+    "platform": "zhihu",
+    "likes": 36690,
+    "comments": 13232,
+    "entities": {
+      "stocks": [],
+      "financials": [],
+      "industries": [],
+      "events": []
+    },
+    "events": []
+  },
+  {
+    "id": "social_99",
+    "content": "IPO震荡整理，等待方向选择",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-04T11:53:06.657621",
+    "platform": "xhs",
+    "likes": 3816,
+    "comments": 2885,
+    "entities": {
+      "stocks": [],
+      "financials": [
+        "IPO"
+      ],
+      "industries": [],
+      "events": [
+        {
+          "type": "市场波动",
+          "keyword": "震荡"
+        }
+      ]
+    },
+    "events": [
+      {
+        "type": "市场波动",
+        "keyword": "震荡",
+        "timestamp": "2026-01-06T00:42:20.585653"
+      }
+    ]
+  }
+]

@@ -1,0 +1,102 @@
+[
+  {
+    "id": "social_90",
+    "content": "关于港股的讨论内容示例 90，市场市场，前景稳定",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-01T09:39:28.373990",
+    "platform": "weibo",
+    "likes": 3568,
+    "comments": 1474
+  },
+  {
+    "id": "social_91",
+    "content": "关于美股的讨论内容示例 91，市场疲软，前景稳定",
+    "sentiment": "negative",
+    "score": 1.0,
+    "timestamp": "2026-01-04T15:39:28.373990",
+    "platform": "tieba",
+    "likes": 4020,
+    "comments": 1973
+  },
+  {
+    "id": "social_92",
+    "content": "关于市场的讨论内容示例 92，市场糟糕，前景稳定",
+    "sentiment": "negative",
+    "score": 1.0,
+    "timestamp": "2025-12-29T21:39:28.373990",
+    "platform": "wechat",
+    "likes": 4249,
+    "comments": 1510
+  },
+  {
+    "id": "social_93",
+    "content": "关于美股的讨论内容示例 93，市场下跌，前景乐观",
+    "sentiment": "negative",
+    "score": 0.75,
+    "timestamp": "2026-01-03T07:39:28.373990",
+    "platform": "wechat",
+    "likes": 137,
+    "comments": 907
+  },
+  {
+    "id": "social_94",
+    "content": "关于金融的讨论内容示例 94，市场卖出，前景乐观",
+    "sentiment": "neutral",
+    "score": 0.5,
+    "timestamp": "2026-01-03T11:39:28.375525",
+    "platform": "weibo",
+    "likes": 1249,
+    "comments": 1155
+  },
+  {
+    "id": "social_95",
+    "content": "关于基金的讨论内容示例 95，市场市场，前景乐观",
+    "sentiment": "positive",
+    "score": 1.0,
+    "timestamp": "2026-01-03T02:39:28.375525",
+    "platform": "wechat",
+    "likes": 4372,
+    "comments": 1584
+  },
+  {
+    "id": "social_96",
+    "content": "关于市场的讨论内容示例 96，市场不推荐，前景悲观",
+    "sentiment": "negative",
+    "score": 0.6666666666666666,
+    "timestamp": "2026-01-01T22:39:28.375525",
+    "platform": "tieba",
+    "likes": 2828,
+    "comments": 1168
+  },
+  {
+    "id": "social_97",
+    "content": "关于市场的讨论内容示例 97，市场收益，前景稳定",
+    "sentiment": "positive",
+    "score": 1.0,
+    "timestamp": "2026-01-01T07:39:28.375525",
+    "platform": "weibo",
+    "likes": 4112,
+    "comments": 40
+  },
+  {
+    "id": "social_98",
+    "content": "关于金融的讨论内容示例 98，市场疲软，前景稳定",
+    "sentiment": "negative",
+    "score": 1.0,
+    "timestamp": "2026-01-05T01:39:28.375525",
+    "platform": "douyin",
+    "likes": 1428,
+    "comments": 267
+  },
+  {
+    "id": "social_99",
+    "content": "关于市场的讨论内容示例 99，市场熊市，前景悲观",
+    "sentiment": "negative",
+    "score": 1.0,
+    "timestamp": "2025-12-31T14:39:28.375525",
+    "platform": "zhihu",
+    "likes": 1426,
+    "comments": 1739
+  }
+]

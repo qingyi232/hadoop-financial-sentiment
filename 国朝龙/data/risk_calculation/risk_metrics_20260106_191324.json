@@ -1,0 +1,18 @@
+{
+  "market_risks": [],
+  "credit_risk": null,
+  "liquidity_risk": null,
+  "operational_risk": {
+    "type": "operational_risk",
+    "operational_risk_score": 25.5,
+    "risk_level": "low",
+    "timestamp": "2026-01-06T19:13:24.913341"
+  },
+  "systemic_risk": {
+    "type": "systemic_risk",
+    "systemic_risk_score": 40.2,
+    "risk_level": "medium",
+    "timestamp": "2026-01-06T19:13:24.913341"
+  },
+  "timestamp": "2026-01-06T19:13:24.913848"
+}

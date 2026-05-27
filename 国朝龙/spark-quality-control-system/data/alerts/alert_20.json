@@ -1,0 +1,9 @@
+{
+  "id": "alert_20",
+  "type": "credit_risk",
+  "severity": "high",
+  "description": "信用风险",
+  "message": "多家上市公司发布业绩预警，信用风险上升",
+  "timestamp": "2026-01-05T19:34:06.726955",
+  "resolved": false
+}

@@ -1,0 +1,9 @@
+{
+  "id": "alert_48",
+  "type": "sentiment_anomaly",
+  "severity": "low",
+  "description": "情绪异常",
+  "message": "wechat平台市场情绪过度悲观，负面情绪占比超过60%",
+  "timestamp": "2026-01-05T19:45:06.731526",
+  "resolved": true
+}

@@ -1,0 +1,1162 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>舆情监控中心 - 金融市场舆情与投资风险分析系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #3182ce;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --danger-color: #e53e3e;
+            --light-bg: #f7fafc;
+            --dark-text: #2d3748;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .filter-title {
+            font-size: 1.1rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-height: 350px;
+            max-height: 500px;
+            overflow: hidden;
+        }
+        
+        canvas {
+            max-height: 450px !important;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .word-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            padding: 20px;
+            min-height: 250px;
+            justify-content: center;
+            align-items: center;
+        }
+        
+        .word-item {
+            padding: 8px 16px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: inline-block;
+            background: var(--light-bg);
+            border: 2px solid transparent;
+        }
+        
+        .word-item:hover {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .word-item.positive {
+            background: #c6f6d5;
+            color: #276749;
+        }
+        
+        .word-item.negative {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .word-item.neutral {
+            background: #feebc8;
+            color: #c05621;
+        }
+        
+        .sentiment-list {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .sentiment-item {
+            padding: 15px;
+            border-left: 4px solid;
+            margin-bottom: 10px;
+            background: var(--light-bg);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .sentiment-item:hover {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .sentiment-item.positive {
+            border-left-color: var(--success-color);
+        }
+        
+        .sentiment-item.negative {
+            border-left-color: var(--danger-color);
+        }
+        
+        .sentiment-item.neutral {
+            border-left-color: var(--warning-color);
+        }
+        
+        .sentiment-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .sentiment-badge {
+            padding: 5px 12px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .sentiment-badge.positive {
+            background: #c6f6d5;
+            color: #276749;
+        }
+        
+        .sentiment-badge.negative {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .sentiment-badge.neutral {
+            background: #feebc8;
+            color: #c05621;
+        }
+        
+        .sentiment-content {
+            color: var(--dark-text);
+            margin-bottom: 10px;
+            line-height: 1.6;
+        }
+        
+        .sentiment-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-size: 0.85rem;
+            color: #718096;
+        }
+        
+        .stock-tags {
+            display: flex;
+            gap: 5px;
+            flex-wrap: wrap;
+        }
+        
+        .stock-tag {
+            padding: 3px 10px;
+            background: var(--accent-color);
+            color: white;
+            border-radius: 12px;
+            font-size: 0.8rem;
+        }
+        
+        .btn-filter {
+            padding: 8px 16px;
+            border: 1px solid var(--accent-color);
+            background: white;
+            color: var(--accent-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-filter:hover, .btn-filter.active {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .refresh-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        
+        .refresh-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .refreshing {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .sentiment-detail-modal {
+            max-width: 600px;
+        }
+        
+        .sentiment-detail-content {
+            padding: 20px;
+        }
+        
+        .sentiment-detail-score {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .score-bar {
+            flex: 1;
+            height: 20px;
+            background: #e2e8f0;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+        
+        .score-fill {
+            height: 100%;
+            transition: width 0.3s;
+        }
+        
+        .score-fill.positive {
+            background: linear-gradient(90deg, var(--success-color), #48bb78);
+        }
+        
+        .score-fill.negative {
+            background: linear-gradient(90deg, var(--danger-color), #f56565);
+        }
+        
+        .score-fill.neutral {
+            background: linear-gradient(90deg, var(--warning-color), #ecc94b);
+        }
+        
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .page-info {
+            display: flex;
+            align-items: center;
+            margin: 0 15px;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line me-2"></i>
+                金融市场舆情与投资风险分析系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/sentiment">
+                            <i class="fas fa-comments me-1"></i>舆情监控
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/risk">
+                            <i class="fas fa-exclamation-triangle me-1"></i>风险分析
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alerts">
+                            <i class="fas fa-bell me-1"></i>预警管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports">
+                            <i class="fas fa-file-alt me-1"></i>分析报告
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="mb-4">
+                    <i class="fas fa-comments me-2"></i>舆情监控中心
+                </h3>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="filter-section">
+                    <div class="filter-title">
+                        <i class="fas fa-filter me-2"></i>筛选条件
+                    </div>
+                    <div class="row g-3">
+                        <div class="col-md-3">
+                            <label class="form-label">股票选择</label>
+                            <select class="form-select" id="stockFilter">
+                                <option value="all">全部股票</option>
+                                <option value="000001">平安银行 (000001)</option>
+                                <option value="000002">万科A (000002)</option>
+                                <option value="600000">浦发银行 (600000)</option>
+                                <option value="600036">招商银行 (600036)</option>
+                                <option value="600519">贵州茅台 (600519)</option>
+                                <option value="601318">中国平安 (601318)</option>
+                                <option value="601398">工商银行 (601398)</option>
+                                <option value="000858">五粮液 (000858)</option>
+                                <option value="002594">比亚迪 (002594)</option>
+                                <option value="300750">宁德时代 (300750)</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">时间范围</label>
+                            <select class="form-select" id="timeFilter">
+                                <option value="today">今天</option>
+                                <option value="week">最近7天</option>
+                                <option value="month" selected>最近30天</option>
+                                <option value="quarter">最近3个月</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">来源筛选</label>
+                            <select class="form-select" id="sourceFilter">
+                                <option value="all">全部来源</option>
+                                <option value="news">新闻资讯</option>
+                                <option value="social">社交媒体</option>
+                                <option value="forum">论坛讨论</option>
+                                <option value="report">研究报告</option>
+                            </select>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">情感类型</label>
+                            <select class="form-select" id="sentimentFilter">
+                                <option value="all">全部情感</option>
+                                <option value="positive">正面</option>
+                                <option value="neutral">中性</option>
+                                <option value="negative">负面</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="row mt-3">
+                        <div class="col-12">
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-primary" onclick="applyFilters()">
+                                    <i class="fas fa-search me-1"></i>应用筛选
+                                </button>
+                                <button class="btn btn-outline-secondary" onclick="resetFilters()">
+                                    <i class="fas fa-undo me-1"></i>重置
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-8">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-line me-2"></i>情感趋势
+                        </div>
+                        <div class="d-flex gap-2">
+                            <button class="btn-filter active" onclick="updateTrendChart('day')">日</button>
+                            <button class="btn-filter" onclick="updateTrendChart('week')">周</button>
+                            <button class="btn-filter" onclick="updateTrendChart('month')">月</button>
+                        </div>
+                    </div>
+                    <canvas id="sentimentTrendChart"></canvas>
+                </div>
+            </div>
+            <div class="col-lg-4">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-cloud me-2"></i>热点词云
+                        </div>
+                        <small class="text-muted">点击过滤</small>
+                    </div>
+                    <div class="word-cloud" id="wordCloud">
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="chart-container">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-chart-bar me-2"></i>情感强度分布
+                        </div>
+                    </div>
+                    <canvas id="sentimentHistogramChart"></canvas>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-12">
+                <div class="sentiment-list">
+                    <div class="chart-header">
+                        <div class="chart-title">
+                            <i class="fas fa-list me-2"></i>舆情信息列表
+                        </div>
+                        <div class="d-flex gap-2">
+                            <select class="form-select form-select-sm" style="width: auto;" id="sortBy" onchange="sortSentiments()">
+                                <option value="time">按时间排序</option>
+                                <option value="sentiment">按情感排序</option>
+                                <option value="score">按分数排序</option>
+                            </select>
+                            <select class="form-select form-select-sm" style="width: auto;" id="sortOrder" onchange="sortSentiments()">
+                                <option value="desc">降序</option>
+                                <option value="asc">升序</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div id="sentimentListContainer">
+                    </div>
+                    <div class="pagination-container">
+                        <button class="btn btn-outline-primary" id="prevPage" onclick="changePage(-1)" disabled>
+                            <i class="fas fa-chevron-left me-1"></i>上一页
+                        </button>
+                        <span class="page-info">
+                            第 <span id="currentPage">1</span> 页，共 <span id="totalPages">1</span> 页
+                        </span>
+                        <button class="btn btn-outline-primary" id="nextPage" onclick="changePage(1)" disabled>
+                            下一页<i class="fas fa-chevron-right ms-1"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="refresh-btn" onclick="refreshData()" id="refreshBtn">
+        <i class="fas fa-sync-alt"></i>
+    </button>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="modal fade" id="sentimentDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg sentiment-detail-modal">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">舆情详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body sentiment-detail-content" id="sentimentDetailContent">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let sentimentTrendChart = null;
+        let sentimentHistogramChart = null;
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let filteredSentiments = [];
+        let allSentiments = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            generateMockData();
+            initCharts();
+            renderWordCloud();
+            renderSentimentList();
+        });
+
+        function generateMockData() {
+            const sources = ['news', 'social', 'forum', 'report'];
+            const stockCodes = ['000001', '000002', '600000', '600036', '600519', '601318', '601398', '000858', '002594', '300750'];
+            const stockNames = {
+                '000001': '平安银行', '000002': '万科A', '600000': '浦发银行', '600036': '招商银行',
+                '600519': '贵州茅台', '601318': '中国平安', '601398': '工商银行', '000858': '五粮液',
+                '002594': '比亚迪', '300750': '宁德时代'
+            };
+            const contents = [
+                '公司业绩表现优异，营收同比增长15%，净利润增长20%',
+                '市场情绪乐观，投资者信心增强，股价有望继续上涨',
+                '行业政策利好，公司受益于政策支持，未来发展前景广阔',
+                '新产品发布获得市场认可，销量超出预期',
+                '公司加大研发投入，技术创新能力持续提升',
+                '市场竞争加剧，公司面临一定压力',
+                '短期业绩波动，但长期发展逻辑不变',
+                '宏观经济环境影响，行业整体增速放缓',
+                '公司财务状况稳健，现金流充裕',
+                '管理层调整战略，聚焦核心业务发展',
+                '行业监管加强，公司合规成本上升',
+                '原材料价格上涨，毛利率有所下降',
+                '海外市场拓展顺利，国际化战略稳步推进',
+                '公司回购股份，彰显管理层信心',
+                '机构投资者增持，市场关注度提升'
+            ];
+
+            allSentiments = [];
+            const now = new Date();
+            
+            for (let i = 0; i < 100; i++) {
+                const daysAgo = Math.floor(Math.random() * 90);
+                const date = new Date(now);
+                date.setDate(date.getDate() - daysAgo);
+                
+                const sentimentScore = Math.floor(Math.random() * 200) - 100;
+                let sentimentType;
+                if (sentimentScore > 20) {
+                    sentimentType = 'positive';
+                } else if (sentimentScore < -20) {
+                    sentimentType = 'negative';
+                } else {
+                    sentimentType = 'neutral';
+                }
+                
+                const stockCode = stockCodes[Math.floor(Math.random() * stockCodes.length)];
+                
+                allSentiments.push({
+                    id: i + 1,
+                    content: contents[Math.floor(Math.random() * contents.length)],
+                    source: sources[Math.floor(Math.random() * sources.length)],
+                    sentimentScore: sentimentScore,
+                    sentimentType: sentimentType,
+                    publishTime: date.toISOString(),
+                    stockCode: stockCode,
+                    stockName: stockNames[stockCode],
+                    sourceName: {
+                        'news': '新闻资讯',
+                        'social': '社交媒体',
+                        'forum': '论坛讨论',
+                        'report': '研究报告'
+                    }[sources[Math.floor(Math.random() * sources.length)]]
+                });
+            }
+            
+            allSentiments.sort((a, b) => new Date(b.publishTime) - new Date(a.publishTime));
+            filteredSentiments = [...allSentiments];
+        }
+
+        function initCharts() {
+            initSentimentTrendChart();
+            initSentimentHistogramChart();
+        }
+
+        function initSentimentTrendChart() {
+            const ctx = document.getElementById('sentimentTrendChart').getContext('2d');
+            
+            const labels = [];
+            const positiveData = [];
+            const negativeData = [];
+            const neutralData = [];
+            
+            const now = new Date();
+            for (let i = 29; i >= 0; i--) {
+                const date = new Date(now);
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' }));
+                
+                positiveData.push(Math.floor(Math.random() * 50) + 20);
+                negativeData.push(Math.floor(Math.random() * 30) + 10);
+                neutralData.push(Math.floor(Math.random() * 40) + 15);
+            }
+            
+            sentimentTrendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '正面',
+                            data: positiveData,
+                            borderColor: '#38a169',
+                            backgroundColor: 'rgba(56, 161, 105, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: '中性',
+                            data: neutralData,
+                            borderColor: '#d69e2e',
+                            backgroundColor: 'rgba(214, 158, 46, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        },
+                        {
+                            label: '负面',
+                            data: negativeData,
+                            borderColor: '#e53e3e',
+                            backgroundColor: 'rgba(229, 62, 62, 0.1)',
+                            fill: true,
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        },
+                        tooltip: {
+                            mode: 'index',
+                            intersect: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    },
+                    interaction: {
+                        mode: 'nearest',
+                        axis: 'x',
+                        intersect: false
+                    }
+                }
+            });
+        }
+
+        function initSentimentHistogramChart() {
+            const ctx = document.getElementById('sentimentHistogramChart').getContext('2d');
+            
+            const sentimentCounts = {
+                '极正面 (-80~-100)': Math.floor(Math.random() * 20) + 5,
+                '正面 (-60~-80)': Math.floor(Math.random() * 30) + 10,
+                '较正面 (-40~-60)': Math.floor(Math.random() * 40) + 15,
+                '微正面 (-20~-40)': Math.floor(Math.random() * 50) + 20,
+                '中性 (-20~20)': Math.floor(Math.random() * 60) + 30,
+                '微负面 (20~40)': Math.floor(Math.random() * 50) + 20,
+                '较负面 (40~60)': Math.floor(Math.random() * 40) + 15,
+                '负面 (60~80)': Math.floor(Math.random() * 30) + 10,
+                '极负面 (80~100)': Math.floor(Math.random() * 20) + 5
+            };
+            
+            sentimentHistogramChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: Object.keys(sentimentCounts),
+                    datasets: [{
+                        label: '舆情数量',
+                        data: Object.values(sentimentCounts),
+                        backgroundColor: [
+                            'rgba(56, 161, 105, 0.8)',
+                            'rgba(56, 161, 105, 0.7)',
+                            'rgba(56, 161, 105, 0.6)',
+                            'rgba(56, 161, 105, 0.5)',
+                            'rgba(214, 158, 46, 0.6)',
+                            'rgba(229, 62, 62, 0.5)',
+                            'rgba(229, 62, 62, 0.6)',
+                            'rgba(229, 62, 62, 0.7)',
+                            'rgba(229, 62, 62, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(56, 161, 105, 1)',
+                            'rgba(56, 161, 105, 1)',
+                            'rgba(56, 161, 105, 1)',
+                            'rgba(56, 161, 105, 1)',
+                            'rgba(214, 158, 46, 1)',
+                            'rgba(229, 62, 62, 1)',
+                            'rgba(229, 62, 62, 1)',
+                            'rgba(229, 62, 62, 1)',
+                            'rgba(229, 62, 62, 1)'
+                        ],
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2.5,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderWordCloud() {
+            const words = [
+                { text: '业绩增长', sentiment: 'positive', size: 1.5 },
+                { text: '政策利好', sentiment: 'positive', size: 1.4 },
+                { text: '市场乐观', sentiment: 'positive', size: 1.3 },
+                { text: '技术创新', sentiment: 'positive', size: 1.2 },
+                { text: '回购股份', sentiment: 'positive', size: 1.1 },
+                { text: '现金流', sentiment: 'positive', size: 1.0 },
+                { text: '竞争压力', sentiment: 'negative', size: 1.3 },
+                { text: '监管加强', sentiment: 'negative', size: 1.2 },
+                { text: '成本上升', sentiment: 'negative', size: 1.1 },
+                { text: '增速放缓', sentiment: 'negative', size: 1.0 },
+                { text: '行业波动', sentiment: 'neutral', size: 1.2 },
+                { text: '战略调整', sentiment: 'neutral', size: 1.1 },
+                { text: '市场关注', sentiment: 'neutral', size: 1.0 }
+            ];
+            
+            const wordCloud = document.getElementById('wordCloud');
+            wordCloud.innerHTML = '';
+            
+            words.forEach(word => {
+                const wordElement = document.createElement('span');
+                wordElement.className = `word-item ${word.sentiment}`;
+                wordElement.textContent = word.text;
+                wordElement.style.fontSize = `${word.size}rem`;
+                wordElement.onclick = () => filterByWord(word.text);
+                wordCloud.appendChild(wordElement);
+            });
+        }
+
+        function filterByWord(word) {
+            document.getElementById('sentimentFilter').value = 'all';
+            filteredSentiments = allSentiments.filter(s => s.content.includes(word));
+            currentPage = 1;
+            renderSentimentList();
+        }
+
+        function renderSentimentList() {
+            const container = document.getElementById('sentimentListContainer');
+            const totalPages = Math.ceil(filteredSentiments.length / itemsPerPage);
+            
+            if (totalPages === 0) {
+                container.innerHTML = '<div class="text-center py-4 text-muted">暂无舆情数据</div>';
+                document.getElementById('currentPage').textContent = 1;
+                document.getElementById('totalPages').textContent = 1;
+                document.getElementById('prevPage').disabled = true;
+                document.getElementById('nextPage').disabled = true;
+                return;
+            }
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageSentiments = filteredSentiments.slice(startIndex, endIndex);
+            
+            container.innerHTML = pageSentiments.map(sentiment => `
+                <div class="sentiment-item ${sentiment.sentimentType}" onclick="showSentimentDetail(${sentiment.id})">
+                    <div class="sentiment-header">
+                        <span class="sentiment-badge ${sentiment.sentimentType}">
+                            ${sentiment.sentimentType === 'positive' ? '正面' : 
+                              sentiment.sentimentType === 'negative' ? '负面' : '中性'}
+                        </span>
+                        <span class="text-muted">${new Date(sentiment.publishTime).toLocaleString('zh-CN')}</span>
+                    </div>
+                    <div class="sentiment-content">${sentiment.content}</div>
+                    <div class="sentiment-meta">
+                        <div class="stock-tags">
+                            <span class="stock-tag">${sentiment.stockCode}</span>
+                            <span class="stock-tag">${sentiment.stockName}</span>
+                        </div>
+                        <div>
+                            <span class="me-2"><i class="fas fa-source me-1"></i>${sentiment.sourceName}</span>
+                            <span>情感分数: ${sentiment.sentimentScore}</span>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('currentPage').textContent = currentPage;
+            document.getElementById('totalPages').textContent = totalPages;
+            document.getElementById('prevPage').disabled = currentPage === 1;
+            document.getElementById('nextPage').disabled = currentPage === totalPages;
+        }
+
+        function showSentimentDetail(id) {
+            const sentiment = allSentiments.find(s => s.id === id);
+            if (!sentiment) return;
+            
+            const modalContent = document.getElementById('sentimentDetailContent');
+            const scorePercent = Math.abs(sentiment.sentimentScore);
+            
+            modalContent.innerHTML = `
+                <div class="sentiment-detail-score">
+                    <span class="sentiment-badge ${sentiment.sentimentType}">
+                        ${sentiment.sentimentType === 'positive' ? '正面' : 
+                          sentiment.sentimentType === 'negative' ? '负面' : '中性'}
+                    </span>
+                    <div class="score-bar">
+                        <div class="score-fill ${sentiment.sentimentType}" style="width: ${scorePercent}%"></div>
+                    </div>
+                    <span class="fw-bold">${sentiment.sentimentScore}</span>
+                </div>
+                <div class="mb-3">
+                    <strong>舆情内容：</strong>
+                    <p class="mt-2">${sentiment.content}</p>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>发布时间：</strong>
+                        <p class="mt-1">${new Date(sentiment.publishTime).toLocaleString('zh-CN')}</p>
+                    </div>
+                    <div class="col-6">
+                        <strong>来源：</strong>
+                        <p class="mt-1">${sentiment.sourceName}</p>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <strong>相关股票：</strong>
+                    <div class="stock-tags mt-2">
+                        <span class="stock-tag">${sentiment.stockCode}</span>
+                        <span class="stock-tag">${sentiment.stockName}</span>
+                    </div>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('sentimentDetailModal'));
+            modal.show();
+        }
+
+        function applyFilters() {
+            const stockFilter = document.getElementById('stockFilter').value;
+            const timeFilter = document.getElementById('timeFilter').value;
+            const sourceFilter = document.getElementById('sourceFilter').value;
+            const sentimentFilter = document.getElementById('sentimentFilter').value;
+            
+            filteredSentiments = allSentiments.filter(sentiment => {
+                if (stockFilter !== 'all' && sentiment.stockCode !== stockFilter) return false;
+                if (sourceFilter !== 'all' && sentiment.source !== sourceFilter) return false;
+                if (sentimentFilter !== 'all' && sentiment.sentimentType !== sentimentFilter) return false;
+                
+                const now = new Date();
+                const sentimentDate = new Date(sentiment.publishTime);
+                const daysDiff = (now - sentimentDate) / (1000 * 60 * 60 * 24);
+                
+                if (timeFilter === 'today' && daysDiff > 1) return false;
+                if (timeFilter === 'week' && daysDiff > 7) return false;
+                if (timeFilter === 'month' && daysDiff > 30) return false;
+                if (timeFilter === 'quarter' && daysDiff > 90) return false;
+                
+                return true;
+            });
+            
+            currentPage = 1;
+            renderSentimentList();
+            updateChartsBasedOnFilters();
+        }
+
+        function updateChartsBasedOnFilters() {
+            updateTrendChartBasedOnFilters();
+            updateHistogramBasedOnFilters();
+            updateWordCloudBasedOnFilters();
+        }
+
+        function updateTrendChartBasedOnFilters() {
+            const labels = [];
+            const positiveData = [];
+            const negativeData = [];
+            const neutralData = [];
+            
+            const timeFilter = document.getElementById('timeFilter').value;
+            let days = 30;
+            
+            if (timeFilter === 'today') days = 1;
+            else if (timeFilter === 'week') days = 7;
+            else if (timeFilter === 'month') days = 30;
+            else if (timeFilter === 'quarter') days = 90;
+            
+            const now = new Date();
+            for (let i = days - 1; i >= 0; i--) {
+                const date = new Date(now);
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' }));
+                
+                const daySentiments = filteredSentiments.filter(s => {
+                    const sentimentDate = new Date(s.publishTime);
+                    const diff = (now - sentimentDate) / (1000 * 60 * 60 * 24);
+                    return diff >= i && diff < i + 1;
+                });
+                
+                const positive = daySentiments.filter(s => s.sentimentType === 'positive').length;
+                const negative = daySentiments.filter(s => s.sentimentType === 'negative').length;
+                const neutral = daySentiments.filter(s => s.sentimentType === 'neutral').length;
+                
+                positiveData.push(positive);
+                negativeData.push(negative);
+                neutralData.push(neutral);
+            }
+            
+            sentimentTrendChart.data.labels = labels;
+            sentimentTrendChart.data.datasets[0].data = positiveData;
+            sentimentTrendChart.data.datasets[1].data = neutralData;
+            sentimentTrendChart.data.datasets[2].data = negativeData;
+            sentimentTrendChart.update();
+        }
+
+        function updateHistogramBasedOnFilters() {
+            const sentimentCounts = {
+                '极正面 (-80~-100)': 0,
+                '正面 (-60~-80)': 0,
+                '较正面 (-40~-60)': 0,
+                '微正面 (-20~-40)': 0,
+                '中性 (-20~20)': 0,
+                '微负面 (20~40)': 0,
+                '较负面 (40~60)': 0,
+                '负面 (60~80)': 0,
+                '极负面 (80~100)': 0
+            };
+            
+            filteredSentiments.forEach(sentiment => {
+                const score = sentiment.sentimentScore;
+                if (score <= -80) sentimentCounts['极正面 (-80~-100)']++;
+                else if (score <= -60) sentimentCounts['正面 (-60~-80)']++;
+                else if (score <= -40) sentimentCounts['较正面 (-40~-60)']++;
+                else if (score <= -20) sentimentCounts['微正面 (-20~-40)']++;
+                else if (score <= 20) sentimentCounts['中性 (-20~20)']++;
+                else if (score <= 40) sentimentCounts['微负面 (20~40)']++;
+                else if (score <= 60) sentimentCounts['较负面 (40~60)']++;
+                else if (score <= 80) sentimentCounts['负面 (60~80)']++;
+                else sentimentCounts['极负面 (80~100)']++;
+            });
+            
+            sentimentHistogramChart.data.datasets[0].data = Object.values(sentimentCounts);
+            sentimentHistogramChart.update();
+        }
+
+        function updateWordCloudBasedOnFilters() {
+            const wordCounts = {};
+            
+            filteredSentiments.forEach(sentiment => {
+                const words = sentiment.content.split(/[，。！？、\s]+/);
+                words.forEach(word => {
+                    if (word.length > 1) {
+                        wordCounts[word] = (wordCounts[word] || 0) + 1;
+                    }
+                });
+            });
+            
+            const sortedWords = Object.entries(wordCounts)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 20);
+            
+            const wordCloud = document.getElementById('wordCloud');
+            wordCloud.innerHTML = '';
+            
+            sortedWords.forEach(([word, count]) => {
+                const wordElement = document.createElement('span');
+                const sentiment = filteredSentiments.find(s => s.content.includes(word))?.sentimentType || 'neutral';
+                wordElement.className = `word-item ${sentiment}`;
+                wordElement.textContent = word;
+                const size = Math.min(1.5, Math.max(0.8, count / 10));
+                wordElement.style.fontSize = `${size}rem`;
+                wordElement.onclick = () => filterByWord(word);
+                wordCloud.appendChild(wordElement);
+            });
+        }
+
+        function resetFilters() {
+            document.getElementById('stockFilter').value = 'all';
+            document.getElementById('timeFilter').value = 'month';
+            document.getElementById('sourceFilter').value = 'all';
+            document.getElementById('sentimentFilter').value = 'all';
+            
+            filteredSentiments = [...allSentiments];
+            currentPage = 1;
+            renderSentimentList();
+            updateChartsBasedOnFilters();
+        }
+
+        function sortSentiments() {
+            const sortBy = document.getElementById('sortBy').value;
+            const sortOrder = document.getElementById('sortOrder').value;
+            
+            filteredSentiments.sort((a, b) => {
+                let comparison = 0;
+                
+                if (sortBy === 'time') {
+                    comparison = new Date(a.publishTime) - new Date(b.publishTime);
+                } else if (sortBy === 'sentiment') {
+                    const sentimentOrder = { 'positive': 3, 'neutral': 2, 'negative': 1 };
+                    comparison = sentimentOrder[a.sentimentType] - sentimentOrder[b.sentimentType];
+                } else if (sortBy === 'score') {
+                    comparison = a.sentimentScore - b.sentimentScore;
+                }
+                
+                return sortOrder === 'asc' ? comparison : -comparison;
+            });
+            
+            currentPage = 1;
+            renderSentimentList();
+        }
+
+        function changePage(delta) {
+            currentPage += delta;
+            renderSentimentList();
+        }
+
+        function updateTrendChart(granularity) {
+            document.querySelectorAll('.btn-filter').forEach(btn => btn.classList.remove('active'));
+            event.target.classList.add('active');
+            
+            const labels = [];
+            const positiveData = [];
+            const negativeData = [];
+            const neutralData = [];
+            
+            const now = new Date();
+            let days = 30;
+            
+            if (granularity === 'day') days = 30;
+            else if (granularity === 'week') days = 12;
+            else if (granularity === 'month') days = 12;
+            
+            for (let i = days - 1; i >= 0; i--) {
+                const date = new Date(now);
+                if (granularity === 'day') {
+                    date.setDate(date.getDate() - i);
+                    labels.push(date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' }));
+                } else if (granularity === 'week') {
+                    date.setDate(date.getDate() - i * 7);
+                    labels.push(`第${Math.floor(i / 7) + 1}周`);
+                } else {
+                    date.setMonth(date.getMonth() - i);
+                    labels.push(date.toLocaleDateString('zh-CN', { year: 'numeric', month: 'short' }));
+                }
+                
+                positiveData.push(Math.floor(Math.random() * 50) + 20);
+                negativeData.push(Math.floor(Math.random() * 30) + 10);
+                neutralData.push(Math.floor(Math.random() * 40) + 15);
+            }
+            
+            sentimentTrendChart.data.labels = labels;
+            sentimentTrendChart.data.datasets[0].data = positiveData;
+            sentimentTrendChart.data.datasets[1].data = neutralData;
+            sentimentTrendChart.data.datasets[2].data = negativeData;
+            sentimentTrendChart.update();
+        }
+
+        function refreshData() {
+            const refreshBtn = document.getElementById('refreshBtn');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            refreshBtn.classList.add('refreshing');
+            loadingOverlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                generateMockData();
+                initCharts();
+                renderWordCloud();
+                renderSentimentList();
+                
+                refreshBtn.classList.remove('refreshing');
+                loadingOverlay.style.display = 'none';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

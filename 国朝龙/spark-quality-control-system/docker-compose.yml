@@ -1,0 +1,73 @@
+# 金融市场舆情与投资风险分析系统 Docker Compose配置
+version: '3.8'
+
+services:
+  # 主应用服务
+  financial-sentiment-app:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: financial-sentiment-system
+    ports:
+      - "8080:8080"  # 可视化服务端口
+      - "8000:8000"  # API服务端口
+    volumes:
+      - ./data:/app/data
+      - ./logs:/app/logs
+    environment:
+      - TZ=Asia/Shanghai
+      - PYTHONUNBUFFERED=1
+    restart: unless-stopped
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/api/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 10s
+    networks:
+      - financial-network
+
+  # Hadoop NameNode (可选，用于完整HDFS支持)
+  namenode:
+    image: bde2020/hadoop-namenode:2.0.0-hadoop3.2.1-java8
+    container_name: namenode
+    restart: unless-stopped
+    ports:
+      - "9870:9870"  # Web UI
+      - "9000:9000"  # HDFS
+    volumes:
+      - hadoop_namenode:/hadoop/dfs/name
+    environment:
+      - CLUSTER_NAME=financial-sentiment-cluster
+    env_file:
+      - ./hadoop.env
+    networks:
+      - financial-network
+    profiles:
+      - hadoop
+
+  # Hadoop DataNode (可选)
+  datanode:
+    image: bde2020/hadoop-datanode:2.0.0-hadoop3.2.1-java8
+    container_name: datanode
+    restart: unless-stopped
+    volumes:
+      - hadoop_datanode:/hadoop/dfs/data
+    environment:
+      SERVICE_PRECONDITION: "namenode:9870"
+    env_file:
+      - ./hadoop.env
+    networks:
+      - financial-network
+    depends_on:
+      - namenode
+    profiles:
+      - hadoop
+
+networks:
+  financial-network:
+    driver: bridge
+
+volumes:
+  hadoop_namenode:
+  hadoop_datanode:

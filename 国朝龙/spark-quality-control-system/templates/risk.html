@@ -1,0 +1,1280 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>风险分析视图 - 金融市场舆情与投资风险分析系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #3182ce;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --danger-color: #e53e3e;
+            --light-bg: #f7fafc;
+            --dark-text: #2d3748;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        
+        .nav-tabs {
+            border-bottom: 2px solid var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--dark-text);
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 12px 24px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            border-bottom-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: white;
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        .radar-chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            width: 100%;
+            height: 400px;
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-height: 350px;
+            max-height: 500px;
+            overflow: hidden;
+        }
+        
+        canvas {
+            max-height: 450px !important;
+            max-width: 100% !important;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .risk-dashboard {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .risk-score-display {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+        
+        .risk-score-value {
+            font-size: 3rem;
+            font-weight: bold;
+            margin-bottom: 10px;
+        }
+        
+        .risk-score-value.low {
+            color: var(--success-color);
+        }
+        
+        .risk-score-value.medium {
+            color: var(--warning-color);
+        }
+        
+        .risk-score-value.high {
+            color: var(--danger-color);
+        }
+        
+        .risk-score-label {
+            color: #718096;
+            font-size: 1rem;
+        }
+        
+        .risk-metrics-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 15px;
+            margin-top: 20px;
+        }
+        
+        .risk-metric-card {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 15px;
+            text-align: center;
+            transition: all 0.3s;
+        }
+        
+        .risk-metric-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        
+        .risk-metric-name {
+            color: #718096;
+            font-size: 0.9rem;
+            margin-bottom: 8px;
+        }
+        
+        .risk-metric-value {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .risk-metric-value.low {
+            color: var(--success-color);
+        }
+        
+        .risk-metric-value.medium {
+            color: var(--warning-color);
+        }
+        
+        .risk-metric-value.high {
+            color: var(--danger-color);
+        }
+        
+        .stock-selector {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .btn-compare {
+            padding: 8px 16px;
+            border: 1px solid var(--accent-color);
+            background: white;
+            color: var(--accent-color);
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .btn-compare:hover, .btn-compare.active {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .refresh-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        
+        .refresh-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .refreshing {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .heatmap-container {
+            display: grid;
+            gap: 2px;
+            padding: 10px;
+        }
+        
+        .heatmap-cell {
+            padding: 15px;
+            text-align: center;
+            border-radius: 4px;
+            font-size: 0.85rem;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .heatmap-cell:hover {
+            transform: scale(1.1);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.2);
+        }
+        
+        .heatmap-cell.low {
+            background: rgba(56, 161, 105, 0.3);
+            color: #276749;
+        }
+        
+        .heatmap-cell.medium {
+            background: rgba(214, 158, 46, 0.3);
+            color: #975a16;
+        }
+        
+        .heatmap-cell.high {
+            background: rgba(229, 62, 62, 0.3);
+            color: #c53030;
+        }
+        
+        .scatter-container {
+            position: relative;
+            height: 400px;
+        }
+        
+        .scatter-point {
+            position: absolute;
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        
+        .scatter-point:hover {
+            transform: scale(1.5);
+            box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        }
+        
+        .scatter-point.low {
+            background: var(--success-color);
+        }
+        
+        .scatter-point.medium {
+            background: var(--warning-color);
+        }
+        
+        .scatter-point.high {
+            background: var(--danger-color);
+        }
+        
+        .industry-map {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 15px;
+            padding: 20px;
+        }
+        
+        .industry-card {
+            background: var(--light-bg);
+            border-radius: 8px;
+            padding: 20px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: 2px solid transparent;
+        }
+        
+        .industry-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .industry-card.low {
+            border-color: var(--success-color);
+            background: rgba(56, 161, 105, 0.1);
+        }
+        
+        .industry-card.medium {
+            border-color: var(--warning-color);
+            background: rgba(214, 158, 46, 0.1);
+        }
+        
+        .industry-card.high {
+            border-color: var(--danger-color);
+            background: rgba(229, 62, 62, 0.1);
+        }
+        
+        .industry-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .industry-risk {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+        
+        .industry-risk.low {
+            color: var(--success-color);
+        }
+        
+        .industry-risk.medium {
+            color: var(--warning-color);
+        }
+        
+        .industry-risk.high {
+            color: var(--danger-color);
+        }
+        
+        .industry-label {
+            color: #718096;
+            font-size: 0.85rem;
+            margin-top: 5px;
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line me-2"></i>
+                金融市场舆情与投资风险分析系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/sentiment">
+                            <i class="fas fa-comments me-1"></i>舆情监控
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/risk">
+                            <i class="fas fa-exclamation-triangle me-1"></i>风险分析
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alerts">
+                            <i class="fas fa-bell me-1"></i>预警管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports">
+                            <i class="fas fa-file-alt me-1"></i>分析报告
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="mb-4">
+                    <i class="fas fa-exclamation-triangle me-2"></i>风险分析视图
+                </h3>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs" id="riskTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-tab="single" onclick="switchTab('single')">
+                    <i class="fas fa-chart-radar me-1"></i>单股票风险分析
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-tab="compare" onclick="switchTab('compare')">
+                    <i class="fas fa-chart-bar me-1"></i>多股票对比
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-tab="industry" onclick="switchTab('industry')">
+                    <i class="fas fa-globe me-1"></i>行业风险分析
+                </a>
+            </li>
+        </ul>
+
+        <div id="single-tab" class="tab-content active">
+            <div class="row">
+                <div class="col-12">
+                    <div class="stock-selector">
+                        <div class="row align-items-center">
+                            <div class="col-md-4">
+                                <label class="form-label">选择股票</label>
+                                <select class="form-select" id="singleStockSelect" onchange="updateSingleStockAnalysis()">
+                                    <option value="000001">平安银行 (000001)</option>
+                                    <option value="000002">万科A (000002)</option>
+                                    <option value="600000">浦发银行 (600000)</option>
+                                    <option value="600036">招商银行 (600036)</option>
+                                    <option value="600519">贵州茅台 (600519)</option>
+                                    <option value="601318">中国平安 (601318)</option>
+                                    <option value="601398">工商银行 (601398)</option>
+                                    <option value="000858">五粮液 (000858)</option>
+                                    <option value="002594">比亚迪 (002594)</option>
+                                    <option value="300750">宁德时代 (300750)</option>
+                                </select>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">时间范围</label>
+                                <select class="form-select" id="singleTimeRange" onchange="updateSingleStockAnalysis()">
+                                    <option value="30">最近30天</option>
+                                    <option value="60" selected>最近60天</option>
+                                    <option value="90">最近90天</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-4">
+                    <div class="risk-dashboard">
+                        <div class="risk-score-display">
+                            <div class="risk-score-value medium" id="overallRiskScore">65</div>
+                            <div class="risk-score-label">综合风险评分</div>
+                        </div>
+                        <div class="risk-metrics-grid">
+                            <div class="risk-metric-card">
+                                <div class="risk-metric-name">市场风险</div>
+                                <div class="risk-metric-value medium" id="marketRisk">58</div>
+                            </div>
+                            <div class="risk-metric-card">
+                                <div class="risk-metric-name">舆情风险</div>
+                                <div class="risk-metric-value high" id="sentimentRisk">72</div>
+                            </div>
+                            <div class="risk-metric-card">
+                                <div class="risk-metric-name">流动性风险</div>
+                                <div class="risk-metric-value low" id="liquidityRisk">45</div>
+                            </div>
+                            <div class="risk-metric-card">
+                                <div class="risk-metric-name">波动率</div>
+                                <div class="risk-metric-value medium" id="volatilityRisk">62</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-lg-8">
+                    <div class="radar-chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-radar me-2"></i>多维度风险雷达图
+                            </div>
+                        </div>
+                        <canvas id="riskRadarChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-area me-2"></i>风险趋势变化（60日）
+                            </div>
+                        </div>
+                        <canvas id="riskTrendChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-pie me-2"></i>风险构成分析
+                            </div>
+                        </div>
+                        <canvas id="riskCompositionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="compare-tab" class="tab-content">
+            <div class="row">
+                <div class="col-12">
+                    <div class="stock-selector">
+                        <div class="row align-items-center">
+                            <div class="col-md-8">
+                                <label class="form-label">选择对比股票（最多5支）</label>
+                                <div class="d-flex gap-2 flex-wrap">
+                                    <button class="btn btn-compare active" data-stock="000001" onclick="toggleCompareStock(this)">平安银行</button>
+                                    <button class="btn btn-compare active" data-stock="000002" onclick="toggleCompareStock(this)">万科A</button>
+                                    <button class="btn btn-compare" data-stock="600000" onclick="toggleCompareStock(this)">浦发银行</button>
+                                    <button class="btn btn-compare" data-stock="600036" onclick="toggleCompareStock(this)">招商银行</button>
+                                    <button class="btn btn-compare" data-stock="600519" onclick="toggleCompareStock(this)">贵州茅台</button>
+                                    <button class="btn btn-compare" data-stock="601318" onclick="toggleCompareStock(this)">中国平安</button>
+                                    <button class="btn btn-compare" data-stock="601398" onclick="toggleCompareStock(this)">工商银行</button>
+                                    <button class="btn btn-compare" data-stock="000858" onclick="toggleCompareStock(this)">五粮液</button>
+                                </div>
+                            </div>
+                            <div class="col-md-4">
+                                <label class="form-label">分析维度</label>
+                                <select class="form-select" id="compareDimension" onchange="updateCompareAnalysis()">
+                                    <option value="overall">综合风险</option>
+                                    <option value="market">市场风险</option>
+                                    <option value="sentiment">舆情风险</option>
+                                    <option value="volatility">波动率</option>
+                                </select>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-bar me-2"></i>风险等级对比
+                            </div>
+                        </div>
+                        <canvas id="riskCompareBarChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-th me-2"></i>风险相关性矩阵
+                            </div>
+                        </div>
+                        <div class="heatmap-container" id="riskHeatmap" style="display: grid; grid-template-columns: repeat(5, 1fr);">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-scatter me-2"></i>风险聚类分析
+                            </div>
+                        </div>
+                        <div class="scatter-container" id="riskScatterPlot">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="industry-tab" class="tab-content">
+            <div class="row">
+                <div class="col-12">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-globe me-2"></i>行业风险地图
+                            </div>
+                            <div class="d-flex gap-2">
+                                <button class="btn btn-sm btn-outline-primary" onclick="updateIndustryMap('overall')">综合</button>
+                                <button class="btn btn-sm btn-outline-primary" onclick="updateIndustryMap('market')">市场</button>
+                                <button class="btn btn-sm btn-outline-primary" onclick="updateIndustryMap('sentiment')">舆情</button>
+                            </div>
+                        </div>
+                        <div class="industry-map" id="industryMap">
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-lg-8">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-line me-2"></i>行业风险变化趋势
+                            </div>
+                        </div>
+                        <canvas id="industryTrendChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-4">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-project-diagram me-2"></i>行业风险传导
+                            </div>
+                        </div>
+                        <canvas id="industryTransmissionChart"></canvas>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="refresh-btn" onclick="refreshData()" id="refreshBtn">
+        <i class="fas fa-sync-alt"></i>
+    </button>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let riskRadarChart = null;
+        let riskTrendChart = null;
+        let riskCompositionChart = null;
+        let riskCompareBarChart = null;
+        let industryTrendChart = null;
+        let industryTransmissionChart = null;
+        let selectedCompareStocks = ['000001', '000002'];
+
+        const industries = [
+            { name: '银行', risk: 45, level: 'low' },
+            { name: '房地产', risk: 72, level: 'high' },
+            { name: '白酒', risk: 38, level: 'low' },
+            { name: '新能源', risk: 65, level: 'medium' },
+            { name: '汽车', risk: 58, level: 'medium' },
+            { name: '科技', risk: 70, level: 'high' },
+            { name: '医药', risk: 52, level: 'medium' },
+            { name: '消费', risk: 42, level: 'low' },
+            { name: '制造', risk: 55, level: 'medium' },
+            { name: '金融', risk: 48, level: 'low' }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            initSingleStockCharts();
+            initCompareCharts();
+            initIndustryCharts();
+            renderIndustryMap();
+            renderHeatmap();
+            renderScatterPlot();
+        });
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.nav-tabs .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+
+        function initSingleStockCharts() {
+            initRiskRadarChart();
+            initRiskTrendChart();
+            initRiskCompositionChart();
+        }
+
+        function initRiskRadarChart() {
+            const ctx = document.getElementById('riskRadarChart').getContext('2d');
+            
+            riskRadarChart = new Chart(ctx, {
+                type: 'radar',
+                data: {
+                    labels: ['市场风险', '舆情风险', '流动性风险', '波动率', '信用风险', '操作风险'],
+                    datasets: [{
+                        label: '当前风险',
+                        data: [58, 72, 45, 62, 55, 48],
+                        backgroundColor: 'rgba(49, 130, 206, 0.2)',
+                        borderColor: 'rgba(49, 130, 206, 1)',
+                        borderWidth: 2,
+                        pointBackgroundColor: 'rgba(49, 130, 206, 1)'
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 1.2,
+                    scales: {
+                        r: {
+                            beginAtZero: true,
+                            max: 100,
+                            ticks: {
+                                display: true
+                            },
+                            grid: {
+                                circular: true
+                            }
+                        }
+                    },
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    }
+                }
+            });
+        }
+
+        function initRiskTrendChart() {
+            const ctx = document.getElementById('riskTrendChart').getContext('2d');
+            
+            const labels = [];
+            const riskData = [];
+            const now = new Date();
+            
+            for (let i = 59; i >= 0; i--) {
+                const date = new Date(now);
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' }));
+                riskData.push(Math.floor(Math.random() * 30) + 50);
+            }
+            
+            riskTrendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: '综合风险指数',
+                        data: riskData,
+                        borderColor: '#3182ce',
+                        backgroundColor: 'rgba(49, 130, 206, 0.1)',
+                        fill: true,
+                        tension: 0.4
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        function initRiskCompositionChart() {
+            const ctx = document.getElementById('riskCompositionChart').getContext('2d');
+            
+            riskCompositionChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['市场风险', '舆情风险', '流动性风险', '其他风险'],
+                    datasets: [{
+                        data: [35, 30, 20, 15],
+                        backgroundColor: [
+                            'rgba(49, 130, 206, 0.8)',
+                            'rgba(229, 62, 62, 0.8)',
+                            'rgba(214, 158, 46, 0.8)',
+                            'rgba(56, 161, 105, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(49, 130, 206, 1)',
+                            'rgba(229, 62, 62, 1)',
+                            'rgba(214, 158, 46, 1)',
+                            'rgba(56, 161, 105, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 1.5,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        function updateSingleStockAnalysis() {
+            const stockCode = document.getElementById('singleStockSelect').value;
+            
+            const riskScores = {
+                '000001': { overall: 65, market: 58, sentiment: 72, liquidity: 45, volatility: 62 },
+                '000002': { overall: 78, market: 75, sentiment: 82, liquidity: 68, volatility: 70 },
+                '600000': { overall: 52, market: 48, sentiment: 55, liquidity: 42, volatility: 50 },
+                '600036': { overall: 48, market: 45, sentiment: 52, liquidity: 38, volatility: 48 },
+                '600519': { overall: 35, market: 32, sentiment: 38, liquidity: 28, volatility: 35 },
+                '601318': { overall: 58, market: 55, sentiment: 62, liquidity: 48, volatility: 55 },
+                '601398': { overall: 42, market: 40, sentiment: 45, liquidity: 35, volatility: 42 },
+                '000858': { overall: 38, market: 35, sentiment: 42, liquidity: 30, volatility: 38 },
+                '002594': { overall: 68, market: 65, sentiment: 72, liquidity: 58, volatility: 65 },
+                '300750': { overall: 72, market: 70, sentiment: 75, liquidity: 62, volatility: 68 }
+            };
+            
+            const scores = riskScores[stockCode];
+            
+            document.getElementById('overallRiskScore').textContent = scores.overall;
+            document.getElementById('overallRiskScore').className = `risk-score-value ${getRiskLevel(scores.overall)}`;
+            document.getElementById('marketRisk').textContent = scores.market;
+            document.getElementById('marketRisk').className = `risk-metric-value ${getRiskLevel(scores.market)}`;
+            document.getElementById('sentimentRisk').textContent = scores.sentiment;
+            document.getElementById('sentimentRisk').className = `risk-metric-value ${getRiskLevel(scores.sentiment)}`;
+            document.getElementById('liquidityRisk').textContent = scores.liquidity;
+            document.getElementById('liquidityRisk').className = `risk-metric-value ${getRiskLevel(scores.liquidity)}`;
+            document.getElementById('volatilityRisk').textContent = scores.volatility;
+            document.getElementById('volatilityRisk').className = `risk-metric-value ${getRiskLevel(scores.volatility)}`;
+            
+            riskRadarChart.data.datasets[0].data = [
+                scores.market,
+                scores.sentiment,
+                scores.liquidity,
+                scores.volatility,
+                Math.floor(Math.random() * 20) + 40,
+                Math.floor(Math.random() * 20) + 40
+            ];
+            riskRadarChart.update();
+            
+            const labels = [];
+            const riskData = [];
+            const now = new Date();
+            
+            for (let i = 59; i >= 0; i--) {
+                const date = new Date(now);
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' }));
+                riskData.push(Math.floor(Math.random() * 20) + scores.overall - 10);
+            }
+            
+            riskTrendChart.data.labels = labels;
+            riskTrendChart.data.datasets[0].data = riskData;
+            riskTrendChart.update();
+        }
+
+        function getRiskLevel(score) {
+            if (score < 50) return 'low';
+            if (score < 70) return 'medium';
+            return 'high';
+        }
+
+        function initCompareCharts() {
+            initRiskCompareBarChart();
+        }
+
+        function initRiskCompareBarChart() {
+            const ctx = document.getElementById('riskCompareBarChart').getContext('2d');
+            
+            riskCompareBarChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['平安银行', '万科A'],
+                    datasets: [{
+                        label: '综合风险',
+                        data: [65, 78],
+                        backgroundColor: [
+                            'rgba(49, 130, 206, 0.8)',
+                            'rgba(229, 62, 62, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(49, 130, 206, 1)',
+                            'rgba(229, 62, 62, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        function toggleCompareStock(btn) {
+            const stockCode = btn.dataset.stock;
+            const stockName = btn.textContent;
+            
+            if (btn.classList.contains('active')) {
+                if (selectedCompareStocks.length > 1) {
+                    btn.classList.remove('active');
+                    selectedCompareStocks = selectedCompareStocks.filter(s => s !== stockCode);
+                }
+            } else {
+                if (selectedCompareStocks.length < 5) {
+                    btn.classList.add('active');
+                    selectedCompareStocks.push(stockCode);
+                }
+            }
+            
+            updateCompareAnalysis();
+        }
+
+        function updateCompareAnalysis() {
+            const stockNames = {
+                '000001': '平安银行',
+                '000002': '万科A',
+                '600000': '浦发银行',
+                '600036': '招商银行',
+                '600519': '贵州茅台',
+                '601318': '中国平安',
+                '601398': '工商银行',
+                '000858': '五粮液'
+            };
+            
+            const riskScores = {
+                '000001': 65, '000002': 78, '600000': 52, '600036': 48,
+                '600519': 35, '601318': 58, '601398': 42, '000858': 38
+            };
+            
+            const labels = selectedCompareStocks.map(code => stockNames[code]);
+            const data = selectedCompareStocks.map(code => riskScores[code]);
+            const colors = data.map(score => {
+                if (score < 50) return 'rgba(56, 161, 105, 0.8)';
+                if (score < 70) return 'rgba(214, 158, 46, 0.8)';
+                return 'rgba(229, 62, 62, 0.8)';
+            });
+            const borderColors = data.map(score => {
+                if (score < 50) return 'rgba(56, 161, 105, 1)';
+                if (score < 70) return 'rgba(214, 158, 46, 1)';
+                return 'rgba(229, 62, 62, 1)';
+            });
+            
+            riskCompareBarChart.data.labels = labels;
+            riskCompareBarChart.data.datasets[0].data = data;
+            riskCompareBarChart.data.datasets[0].backgroundColor = colors;
+            riskCompareBarChart.data.datasets[0].borderColor = borderColors;
+            riskCompareBarChart.update();
+            
+            renderHeatmap();
+            renderScatterPlot();
+        }
+
+        function renderHeatmap() {
+            const container = document.getElementById('riskHeatmap');
+            const stockNames = {
+                '000001': '平安银行',
+                '000002': '万科A',
+                '600000': '浦发银行',
+                '600036': '招商银行',
+                '600519': '贵州茅台',
+                '601318': '中国平安',
+                '601398': '工商银行',
+                '000858': '五粮液'
+            };
+            
+            const stocks = selectedCompareStocks.slice(0, 5);
+            container.style.gridTemplateColumns = `repeat(${stocks.length}, 1fr)`;
+            container.innerHTML = '';
+            
+            stocks.forEach(stock1 => {
+                stocks.forEach(stock2 => {
+                    const correlation = stock1 === stock2 ? 1.0 : (Math.random() * 0.8 + 0.1).toFixed(2);
+                    const cell = document.createElement('div');
+                    cell.className = `heatmap-cell ${getRiskLevel(parseFloat(correlation) * 100)}`;
+                    cell.textContent = correlation;
+                    cell.title = `${stockNames[stock1]} vs ${stockNames[stock2]}`;
+                    container.appendChild(cell);
+                });
+            });
+        }
+
+        function renderScatterPlot() {
+            const container = document.getElementById('riskScatterPlot');
+            container.innerHTML = '';
+            
+            const stockNames = {
+                '000001': '平安银行',
+                '000002': '万科A',
+                '600000': '浦发银行',
+                '600036': '招商银行',
+                '600519': '贵州茅台',
+                '601318': '中国平安',
+                '601398': '工商银行',
+                '000858': '五粮液'
+            };
+            
+            const riskScores = {
+                '000001': 65, '000002': 78, '600000': 52, '600036': 48,
+                '600519': 35, '601318': 58, '601398': 42, '000858': 38
+            };
+            
+            selectedCompareStocks.forEach(stockCode => {
+                const point = document.createElement('div');
+                point.className = `scatter-point ${getRiskLevel(riskScores[stockCode])}`;
+                point.style.left = `${Math.random() * 80 + 10}%`;
+                point.style.top = `${Math.random() * 80 + 10}%`;
+                point.title = `${stockNames[stockCode]}: 风险 ${riskScores[stockCode]}`;
+                container.appendChild(point);
+            });
+        }
+
+        function initIndustryCharts() {
+            initIndustryTrendChart();
+            initIndustryTransmissionChart();
+        }
+
+        function initIndustryTrendChart() {
+            const ctx = document.getElementById('industryTrendChart').getContext('2d');
+            
+            const labels = [];
+            const now = new Date();
+            for (let i = 29; i >= 0; i--) {
+                const date = new Date(now);
+                date.setDate(date.getDate() - i);
+                labels.push(date.toLocaleDateString('zh-CN', { month: 'short', day: 'numeric' }));
+            }
+            
+            industryTrendChart = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: '银行',
+                            data: labels.map(() => Math.floor(Math.random() * 20) + 40),
+                            borderColor: '#3182ce',
+                            tension: 0.4
+                        },
+                        {
+                            label: '房地产',
+                            data: labels.map(() => Math.floor(Math.random() * 20) + 60),
+                            borderColor: '#e53e3e',
+                            tension: 0.4
+                        },
+                        {
+                            label: '新能源',
+                            data: labels.map(() => Math.floor(Math.random() * 20) + 50),
+                            borderColor: '#38a169',
+                            tension: 0.4
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2,
+                    plugins: {
+                        legend: {
+                            position: 'top'
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true,
+                            max: 100
+                        }
+                    }
+                }
+            });
+        }
+
+        function initIndustryTransmissionChart() {
+            const ctx = document.getElementById('industryTransmissionChart').getContext('2d');
+            
+            industryTransmissionChart = new Chart(ctx, {
+                type: 'bubble',
+                data: {
+                    datasets: [{
+                        label: '风险传导',
+                        data: [
+                            { x: 20, y: 30, r: 15 },
+                            { x: 40, y: 50, r: 20 },
+                            { x: 60, y: 40, r: 18 },
+                            { x: 80, y: 60, r: 22 },
+                            { x: 50, y: 70, r: 16 }
+                        ],
+                        backgroundColor: [
+                            'rgba(49, 130, 206, 0.6)',
+                            'rgba(229, 62, 62, 0.6)',
+                            'rgba(214, 158, 46, 0.6)',
+                            'rgba(56, 161, 105, 0.6)',
+                            'rgba(129, 90, 213, 0.6)'
+                        ]
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 1.5,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        x: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '影响范围'
+                            }
+                        },
+                        y: {
+                            beginAtZero: true,
+                            max: 100,
+                            title: {
+                                display: true,
+                                text: '传导强度'
+                            }
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderIndustryMap() {
+            const container = document.getElementById('industryMap');
+            container.innerHTML = '';
+            
+            industries.forEach(industry => {
+                const card = document.createElement('div');
+                card.className = `industry-card ${industry.level}`;
+                card.innerHTML = `
+                    <div class="industry-name">${industry.name}</div>
+                    <div class="industry-risk ${industry.level}">${industry.risk}</div>
+                    <div class="industry-label">风险评分</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function updateIndustryMap(type) {
+            const container = document.getElementById('industryMap');
+            container.innerHTML = '';
+            
+            const updatedIndustries = industries.map(industry => {
+                const baseRisk = industry.risk;
+                let newRisk = baseRisk;
+                
+                if (type === 'market') {
+                    newRisk = Math.floor(baseRisk * (0.8 + Math.random() * 0.4));
+                } else if (type === 'sentiment') {
+                    newRisk = Math.floor(baseRisk * (0.7 + Math.random() * 0.6));
+                }
+                
+                return {
+                    ...industry,
+                    risk: Math.min(100, Math.max(0, newRisk)),
+                    level: getRiskLevel(Math.min(100, Math.max(0, newRisk)))
+                };
+            });
+            
+            updatedIndustries.forEach(industry => {
+                const card = document.createElement('div');
+                card.className = `industry-card ${industry.level}`;
+                card.innerHTML = `
+                    <div class="industry-name">${industry.name}</div>
+                    <div class="industry-risk ${industry.level}">${industry.risk}</div>
+                    <div class="industry-label">风险评分</div>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        function refreshData() {
+            const refreshBtn = document.getElementById('refreshBtn');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            refreshBtn.classList.add('refreshing');
+            loadingOverlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                updateSingleStockAnalysis();
+                updateCompareAnalysis();
+                updateIndustryMap('overall');
+                
+                refreshBtn.classList.remove('refreshing');
+                loadingOverlay.style.display = 'none';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

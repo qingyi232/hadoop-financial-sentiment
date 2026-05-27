@@ -1,0 +1,96 @@
+{
+  "report_time": "2026-01-05T23:42:12.452364",
+  "total_analyzed": 200,
+  "sentiment_distribution": {
+    "positive": 80,
+    "neutral": 80,
+    "negative": 16
+  },
+  "sentiment_percentages": {
+    "positive": 40.0,
+    "neutral": 40.0,
+    "negative": 8.0
+  },
+  "average_sentiment_score": 0.8,
+  "trend": "stable",
+  "hot_topics": [
+    {
+      "topic": "市场",
+      "frequency": 60,
+      "sentiment": "positive",
+      "positive_count": 48,
+      "negative_count": 0,
+      "avg_sentiment_score": 1.0
+    },
+    {
+      "topic": "保险",
+      "frequency": 20,
+      "sentiment": "neutral",
+      "positive_count": 0,
+      "negative_count": 0,
+      "avg_sentiment_score": 0.5
+    },
+    {
+      "topic": "新能源",
+      "frequency": 20,
+      "sentiment": "positive",
+      "positive_count": 16,
+      "negative_count": 0,
+      "avg_sentiment_score": 1.0
+    },
+    {
+      "topic": "银行",
+      "frequency": 20,
+      "sentiment": "neutral",
+      "positive_count": 0,
+      "negative_count": 0,
+      "avg_sentiment_score": 0.5
+    },
+    {
+      "topic": "消费",
+      "frequency": 20,
+      "sentiment": "positive",
+      "positive_count": 16,
+      "negative_count": 0,
+      "avg_sentiment_score": 1.0
+    },
+    {
+      "topic": "地产",
+      "frequency": 20,
+      "sentiment": "positive",
+      "positive_count": 16,
+      "negative_count": 0,
+      "avg_sentiment_score": 1.0
+    },
+    {
+      "topic": "上涨",
+      "frequency": 20,
+      "sentiment": "positive",
+      "positive_count": 16,
+      "negative_count": 0,
+      "avg_sentiment_score": 1.0
+    },
+    {
+      "topic": "下跌",
+      "frequency": 20,
+      "sentiment": "negative",
+      "positive_count": 0,
+      "negative_count": 16,
+      "avg_sentiment_score": 1.0
+    },
+    {
+      "topic": "利空",
+      "frequency": 20,
+      "sentiment": "negative",
+      "positive_count": 0,
+      "negative_count": 16,
+      "avg_sentiment_score": 1.0
+    }
+  ],
+  "topic_analysis": {
+    "total_topics": 9,
+    "top_topic": "市场",
+    "most_positive_topic": "市场",
+    "most_negative_topic": "下跌"
+  }
+}

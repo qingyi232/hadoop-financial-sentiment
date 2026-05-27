@@ -1,0 +1,13 @@
+{
+  "report_time": "2026-01-04T09:16:43.018461",
+  "market_risks": [],
+  "credit_risk": null,
+  "liquidity_risk": {
+    "type": "liquidity_risk",
+    "average_volume": 1200000.0,
+    "volume_volatility": 0.11785113019775793,
+    "risk_level": "low",
+    "timestamp": "2026-01-04T09:16:43.018461"
+  },
+  "overall_risk_level": "low"
+}

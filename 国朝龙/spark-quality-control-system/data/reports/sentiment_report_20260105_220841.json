@@ -1,0 +1,238 @@
+{
+  "report_time": "2026-01-05T22:08:41.097912",
+  "total_analyzed": 200,
+  "sentiment_distribution": {
+    "positive": 0,
+    "neutral": 20,
+    "negative": 0
+  },
+  "sentiment_percentages": {
+    "positive": 0.0,
+    "neutral": 10.0,
+    "negative": 0.0
+  },
+  "average_sentiment_score": 0.8,
+  "sentiment_volatility": 0.24494897427831783,
+  "trend": {
+    "trend": "stable",
+    "confidence": 0.8488746876131996,
+    "direction": "neutral",
+    "magnitude": 0.0,
+    "forecast": "unknown"
+  },
+  "hot_events": [
+    {
+      "keyword": "保险",
+      "frequency": 20,
+      "related_content": [
+        {
+          "id": "social_90",
+          "content": "保险消息面平静，等待更多指引...",
+          "timestamp": "2026-01-03T12:15:06.652989",
+          "sentiment": "neutral"
+        },
+        {
+          "id": "social_90",
+          "content": "保险消息面平静，等待更多指引...",
+          "timestamp": "2026-01-03T12:15:06.652989",
+          "sentiment": "neutral"
+        }
+      ],
+      "sentiment_distribution": {
+        "neutral": 2
+      }
+    },
+    {
+      "keyword": "新能源",
+      "frequency": 20,
+      "related_content": [
+        {
+          "id": "social_91",
+          "content": "新能源市场观望，等待突破...",
+          "timestamp": "2026-01-04T12:27:06.654514",
+          "sentiment": "positive"
+        },
+        {
+          "id": "social_91",
+          "content": "新能源市场观望，等待突破...",
+          "timestamp": "2026-01-04T12:27:06.654514",
+          "sentiment": "positive"
+        }
+      ],
+      "sentiment_distribution": {
+        "positive": 2
+      }
+    },
+    {
+      "keyword": "银行",
+      "frequency": 20,
+      "related_content": [
+        {
+          "id": "social_92",
+          "content": "银行消息面平静，等待更多指引...",
+          "timestamp": "2026-01-05T17:52:06.654514",
+          "sentiment": "neutral"
+        },
+        {
+          "id": "social_92",
+          "content": "银行消息面平静，等待更多指引...",
+          "timestamp": "2026-01-05T17:52:06.654514",
+          "sentiment": "neutral"
+        }
+      ],
+      "sentiment_distribution": {
+        "neutral": 2
+      }
+    },
+    {
+      "keyword": "消费",
+      "frequency": 20,
+      "related_content": [
+        {
+          "id": "social_93",
+          "content": "消费技术面中性，维持震荡...",
+          "timestamp": "2026-01-02T15:46:06.654514",
+          "sentiment": "positive"
+        },
+        {
+          "id": "social_93",
+          "content": "消费技术面中性，维持震荡...",
+          "timestamp": "2026-01-02T15:46:06.654514",
+          "sentiment": "positive"
+        }
+      ],
+      "sentiment_distribution": {
+        "positive": 2
+      }
+    },
+    {
+      "keyword": "券商",
+      "frequency": 20,
+      "related_content": [
+        {
+          "id": "social_94",
+          "content": "券商市场观望，等待突破...",
+          "timestamp": "2026-01-04T06:08:06.654514",
+          "sentiment": "positive"
+        },
+        {
+          "id": "social_94",
+          "content": "券商市场观望，等待突破...",
+          "timestamp": "2026-01-04T06:08:06.654514",
+          "sentiment": "positive"
+        }
+      ],
+      "sentiment_distribution": {
+        "positive": 2
+      }
+    },
+    {
+      "keyword": "房地产",
+      "frequency": 20,
+      "related_content": [
+        {
+          "id": "social_95",
+          "content": "房地产市场观望，等待突破...",
+          "timestamp": "2026-01-03T01:00:06.656037",
+          "sentiment": "positive"
+        },
+        {
+          "id": "social_95",
+          "content": "房地产市场观望，等待突破...",
+          "timestamp": "2026-01-03T01:00:06.656037",
+          "sentiment": "positive"
+        }
+      ],
+      "sentiment_distribution": {
+        "positive": 2
+      }
+    },
+    {
+      "keyword": "利空",
+      "frequency": 20,
+      "related_content": [
+        {
+          "id": "social_98",
+          "content": "下跌利空消息频出，建议谨慎...",
+          "timestamp": "2026-01-03T17:03:06.656037",
+          "sentiment": "negative"
+        },
+        {
+          "id": "social_98",
+          "content": "下跌利空消息频出，建议谨慎...",
+          "timestamp": "2026-01-03T17:03:06.656037",
+          "sentiment": "negative"
+        }
+      ],
+      "sentiment_distribution": {
+        "negative": 2
+      }
+    }
+  ],
+  "source_distribution": {
+    "douyin": 60,
+    "weibo": 60,
+    "zhihu": 40,
+    "tieba": 20,
+    "xhs": 20
+  },
+  "platform_sentiment": {
+    "douyin": {
+      "total": 60,
+      "distribution": {
+        "neutral": 40,
+        "positive": 20
+      },
+      "percentages": {
+        "positive": 33.33333333333333,
+        "neutral": 66.66666666666666,
+        "negative": 0.0
+      }
+    },
+    "weibo": {
+      "total": 60,
+      "distribution": {
+        "positive": 60
+      },
+      "percentages": {
+        "positive": 100.0,
+        "neutral": 0.0,
+        "negative": 0.0
+      }
+    },
+    "zhihu": {
+      "total": 40,
+      "distribution": {
+        "positive": 20,
+        "negative": 20
+      },
+      "percentages": {
+        "positive": 50.0,
+        "neutral": 0.0,
+        "negative": 50.0
+      }
+    },
+    "tieba": {
+      "total": 20,
+      "distribution": {
+        "neutral": 20
+      },
+      "percentages": {
+        "positive": 0.0,
+        "neutral": 100.0,
+        "negative": 0.0
+      }
+    },
+    "xhs": {
+      "total": 20,
+      "distribution": {
+        "neutral": 20
+      },
+      "percentages": {
+        "positive": 0.0,
+        "neutral": 100.0,
+        "negative": 0.0
+      }
+    }
+  }
+}

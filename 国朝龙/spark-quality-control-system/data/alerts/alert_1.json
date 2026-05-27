@@ -1,0 +1,9 @@
+{
+  "id": "alert_1",
+  "type": "volume_anomaly",
+  "severity": "medium",
+  "description": "成交量异常",
+  "message": "002594成交量异常放大，较前期增长3倍以上",
+  "timestamp": "2026-01-05T19:10:06.720745",
+  "resolved": false
+}

@@ -1,0 +1,11 @@
+{
+  "id": "market_1_5",
+  "source": "market",
+  "stock_code": "000858",
+  "stock_name": "五粮液",
+  "price": 9.54,
+  "change": -0.48,
+  "change_percent": -5.0,
+  "volume": 305397,
+  "timestamp": "2025-12-07T05:39:28.389035"
+}

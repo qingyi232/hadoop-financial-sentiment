@@ -1,0 +1,11 @@
+{
+  "id": "market_7",
+  "source": "market",
+  "stock_code": "002594",
+  "stock_name": "比亚迪",
+  "price": 151.51,
+  "change": -3.69,
+  "change_percent": -0.6,
+  "volume": 8991377,
+  "timestamp": "2026-01-07T20:01:46.198477"
+}

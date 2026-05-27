@@ -1,0 +1,11 @@
+{
+  "id": "market_8",
+  "source": "market",
+  "stock_code": "300750",
+  "stock_name": "宁德时代",
+  "price": 106.75,
+  "change": 4.42,
+  "change_percent": 2.15,
+  "volume": 3482732,
+  "timestamp": "2026-01-07T20:01:46.198477"
+}

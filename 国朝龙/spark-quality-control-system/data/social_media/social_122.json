@@ -1,0 +1,14 @@
+{
+  "id": "social_122",
+  "source": "social_media",
+  "platform": "weibo",
+  "content": "股票消息面平静，等待更多指引",
+  "topic": "股票",
+  "user_id": "user_5721",
+  "timestamp": "2025-12-31T09:40:06.668487",
+  "likes": 44011,
+  "comments": 737,
+  "shares": 5756,
+  "sentiment": "neutral",
+  "sentiment_score": 0.5821452564300368
+}

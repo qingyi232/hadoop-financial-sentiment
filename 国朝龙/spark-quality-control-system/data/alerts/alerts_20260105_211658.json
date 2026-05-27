@@ -1,0 +1,9 @@
+[
+  {
+    "type": "sentiment_anomaly",
+    "severity": "medium",
+    "message": "市场情绪过度乐观: 0.80",
+    "avg_sentiment_score": 0.8,
+    "timestamp": "2026-01-05T21:16:58.292220"
+  }
+]

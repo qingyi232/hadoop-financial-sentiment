@@ -1,0 +1,11 @@
+{
+  "id": "market_9",
+  "source": "market",
+  "stock_code": "601318",
+  "stock_name": "中国平安",
+  "price": 67.1,
+  "change": 4.63,
+  "change_percent": -2.55,
+  "volume": 1337934,
+  "timestamp": "2026-01-07T20:01:46.198477"
+}

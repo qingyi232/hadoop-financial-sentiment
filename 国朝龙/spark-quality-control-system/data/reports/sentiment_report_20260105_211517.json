@@ -1,0 +1,272 @@
+{
+  "report_time": "2026-01-05T21:15:17.172056",
+  "total_analyzed": 200,
+  "sentiment_distribution": {
+    "positive": 0,
+    "neutral": 13,
+    "negative": 0
+  },
+  "sentiment_percentages": {
+    "positive": 0.0,
+    "neutral": 6.5,
+    "negative": 0.0
+  },
+  "average_sentiment_score": 0.7870833333333332,
+  "sentiment_volatility": 0.23873182013389926,
+  "trend": {
+    "trend": "insufficient_data",
+    "confidence": 0.0,
+    "direction": "neutral",
+    "magnitude": 0.0,
+    "forecast": "unknown"
+  },
+  "hot_events": [
+    {
+      "keyword": "美股",
+      "frequency": 14,
+      "related_content": [],
+      "sentiment_distribution": {}
+    },
+    {
+      "keyword": "金融",
+      "frequency": 14,
+      "related_content": [],
+      "sentiment_distribution": {}
+    },
+    {
+      "keyword": "保险",
+      "frequency": 13,
+      "related_content": [
+        {
+          "id": "social_90",
+          "content": "保险消息面平静，等待更多指引...",
+          "timestamp": "2026-01-03T12:15:06.652989",
+          "sentiment": "neutral"
+        },
+        {
+          "id": "social_90",
+          "content": "保险消息面平静，等待更多指引...",
+          "timestamp": "2026-01-03T12:15:06.652989",
+          "sentiment": "neutral"
+        }
+      ],
+      "sentiment_distribution": {
+        "neutral": 2
+      }
+    },
+    {
+      "keyword": "新能源",
+      "frequency": 13,
+      "related_content": [
+        {
+          "id": "social_91",
+          "content": "新能源市场观望，等待突破...",
+          "timestamp": "2026-01-04T12:27:06.654514",
+          "sentiment": "positive"
+        },
+        {
+          "id": "social_91",
+          "content": "新能源市场观望，等待突破...",
+          "timestamp": "2026-01-04T12:27:06.654514",
+          "sentiment": "positive"
+        }
+      ],
+      "sentiment_distribution": {
+        "positive": 2
+      }
+    },
+    {
+      "keyword": "银行",
+      "frequency": 13,
+      "related_content": [
+        {
+          "id": "social_92",
+          "content": "银行消息面平静，等待更多指引...",
+          "timestamp": "2026-01-05T17:52:06.654514",
+          "sentiment": "neutral"
+        },
+        {
+          "id": "social_92",
+          "content": "银行消息面平静，等待更多指引...",
+          "timestamp": "2026-01-05T17:52:06.654514",
+          "sentiment": "neutral"
+        }
+      ],
+      "sentiment_distribution": {
+        "neutral": 2
+      }
+    },
+    {
+      "keyword": "消费",
+      "frequency": 13,
+      "related_content": [
+        {
+          "id": "social_93",
+          "content": "消费技术面中性，维持震荡...",
+          "timestamp": "2026-01-02T15:46:06.654514",
+          "sentiment": "positive"
+        },
+        {
+          "id": "social_93",
+          "content": "消费技术面中性，维持震荡...",
+          "timestamp": "2026-01-02T15:46:06.654514",
+          "sentiment": "positive"
+        }
+      ],
+      "sentiment_distribution": {
+        "positive": 2
+      }
+    },
+    {
+      "keyword": "券商",
+      "frequency": 13,
+      "related_content": [
+        {
+          "id": "social_94",
+          "content": "券商市场观望，等待突破...",
+          "timestamp": "2026-01-04T06:08:06.654514",
+          "sentiment": "positive"
+        },
+        {
+          "id": "social_94",
+          "content": "券商市场观望，等待突破...",
+          "timestamp": "2026-01-04T06:08:06.654514",
+          "sentiment": "positive"
+        }
+      ],
+      "sentiment_distribution": {
+        "positive": 2
+      }
+    },
+    {
+      "keyword": "房地产",
+      "frequency": 13,
+      "related_content": [
+        {
+          "id": "social_95",
+          "content": "房地产市场观望，等待突破...",
+          "timestamp": "2026-01-03T01:00:06.656037",
+          "sentiment": "positive"
+        },
+        {
+          "id": "social_95",
+          "content": "房地产市场观望，等待突破...",
+          "timestamp": "2026-01-03T01:00:06.656037",
+          "sentiment": "positive"
+        }
+      ],
+      "sentiment_distribution": {
+        "positive": 2
+      }
+    },
+    {
+      "keyword": "利空",
+      "frequency": 13,
+      "related_content": [
+        {
+          "id": "social_98",
+          "content": "下跌利空消息频出，建议谨慎...",
+          "timestamp": "2026-01-03T17:03:06.656037",
+          "sentiment": "negative"
+        },
+        {
+          "id": "social_98",
+          "content": "下跌利空消息频出，建议谨慎...",
+          "timestamp": "2026-01-03T17:03:06.656037",
+          "sentiment": "negative"
+        }
+      ],
+      "sentiment_distribution": {
+        "negative": 2
+      }
+    },
+    {
+      "keyword": "港股",
+      "frequency": 7,
+      "related_content": [],
+      "sentiment_distribution": {}
+    }
+  ],
+  "source_distribution": {
+    "weibo": 60,
+    "tieba": 27,
+    "wechat": 21,
+    "douyin": 46,
+    "zhihu": 33,
+    "xhs": 13
+  },
+  "platform_sentiment": {
+    "weibo": {
+      "total": 60,
+      "distribution": {
+        "neutral": 25,
+        "positive": 35
+      },
+      "percentages": {
+        "positive": 58.333333333333336,
+        "neutral": 41.66666666666667,
+        "negative": 0.0
+      }
+    },
+    "tieba": {
+      "total": 27,
+      "distribution": {
+        "negative": 14,
+        "neutral": 13
+      },
+      "percentages": {
+        "positive": 0.0,
+        "neutral": 48.148148148148145,
+        "negative": 51.85185185185185
+      }
+    },
+    "wechat": {
+      "total": 21,
+      "distribution": {
+        "negative": 14,
+        "positive": 7
+      },
+      "percentages": {
+        "positive": 33.33333333333333,
+        "neutral": 0.0,
+        "negative": 66.66666666666666
+      }
+    },
+    "douyin": {
+      "total": 46,
+      "distribution": {
+        "negative": 7,
+        "neutral": 26,
+        "positive": 13
+      },
+      "percentages": {
+        "positive": 28.26086956521739,
+        "neutral": 56.52173913043478,
+        "negative": 15.217391304347828
+      }
+    },
+    "zhihu": {
+      "total": 33,
+      "distribution": {
+        "negative": 20,
+        "positive": 13
+      },
+      "percentages": {
+        "positive": 39.39393939393939,
+        "neutral": 0.0,
+        "negative": 60.60606060606061
+      }
+    },
+    "xhs": {
+      "total": 13,
+      "distribution": {
+        "neutral": 13
+      },
+      "percentages": {
+        "positive": 0.0,
+        "neutral": 100.0,
+        "negative": 0.0
+      }
+    }
+  }
+}

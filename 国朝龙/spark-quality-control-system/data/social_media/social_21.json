@@ -1,0 +1,14 @@
+{
+  "id": "social_21",
+  "source": "social_media",
+  "platform": "wechat",
+  "content": "股票多空博弈，观望为主",
+  "topic": "股票",
+  "user_id": "user_26709",
+  "timestamp": "2026-01-01T02:29:06.633065",
+  "likes": 40066,
+  "comments": 7125,
+  "shares": 705,
+  "sentiment": "neutral",
+  "sentiment_score": 0.5086290948125081
+}

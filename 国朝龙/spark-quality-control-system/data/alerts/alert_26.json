@@ -1,0 +1,9 @@
+{
+  "id": "alert_26",
+  "type": "sentiment_anomaly",
+  "severity": "low",
+  "description": "情绪异常",
+  "message": "douyin平台市场情绪过度悲观，负面情绪占比超过60%",
+  "timestamp": "2026-01-05T19:53:06.726955",
+  "resolved": true
+}

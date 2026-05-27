@@ -1,0 +1,1031 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>分析报告中心 - 金融市场舆情与投资风险分析系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #3182ce;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --danger-color: #e53e3e;
+            --light-bg: #f7fafc;
+            --dark-text: #2d3748;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        
+        .report-type-card {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .report-type-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+            border-color: var(--accent-color);
+        }
+        
+        .report-type-card.selected {
+            border-color: var(--accent-color);
+            background: rgba(49, 130, 206, 0.05);
+        }
+        
+        .report-type-icon {
+            width: 80px;
+            height: 80px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 36px;
+            color: white;
+            margin: 0 auto 20px;
+        }
+        
+        .report-type-title {
+            font-size: 1.3rem;
+            font-weight: bold;
+            text-align: center;
+            margin-bottom: 10px;
+            color: var(--primary-color);
+        }
+        
+        .report-type-desc {
+            text-align: center;
+            color: #718096;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+        
+        .report-config {
+            background: white;
+            border-radius: 10px;
+            padding: 25px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+        }
+        
+        .report-preview {
+            background: white;
+            border-radius: 10px;
+            padding: 30px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .report-header {
+            text-align: center;
+            margin-bottom: 30px;
+            padding-bottom: 20px;
+            border-bottom: 2px solid var(--accent-color);
+        }
+        
+        .report-title {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .report-date {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .report-section {
+            margin-bottom: 25px;
+            padding: 20px;
+            background: var(--light-bg);
+            border-radius: 8px;
+        }
+        
+        .report-section-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .report-section-content {
+            color: var(--dark-text);
+            line-height: 1.8;
+            font-size: 0.95rem;
+        }
+        
+        .report-section-content ul {
+            padding-left: 20px;
+            margin: 10px 0;
+        }
+        
+        .report-section-content li {
+            margin-bottom: 8px;
+        }
+        
+        .report-actions {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+            margin-top: 30px;
+            padding-top: 20px;
+            border-top: 2px solid #e2e8f0;
+        }
+        
+        .btn-report {
+            padding: 12px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: 500;
+            cursor: pointer;
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-generate {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-generate:hover {
+            background: var(--secondary-color);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(49, 130, 206, 0.3);
+        }
+        
+        .btn-export {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .btn-export:hover {
+            background: #2f855a;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(56, 161, 105, 0.3);
+        }
+        
+        .btn-template {
+            background: var(--warning-color);
+            color: white;
+        }
+        
+        .btn-template:hover {
+            background: #b7791f;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(214, 158, 46, 0.3);
+        }
+        
+        .refresh-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        
+        .refresh-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .refreshing {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .report-list {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .report-list-item {
+            padding: 15px;
+            border-left: 4px solid var(--accent-color);
+            margin-bottom: 10px;
+            background: var(--light-bg);
+            border-radius: 5px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: all 0.3s;
+        }
+        
+        .report-list-item:hover {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transform: translateX(5px);
+        }
+        
+        .report-list-info {
+            flex: 1;
+        }
+        
+        .report-list-title {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 5px;
+        }
+        
+        .report-list-meta {
+            color: #718096;
+            font-size: 0.85rem;
+        }
+        
+        .report-list-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-list-action {
+            padding: 6px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-view {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background: var(--secondary-color);
+        }
+        
+        .btn-download {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .btn-download:hover {
+            background: #2f855a;
+        }
+        
+        .template-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+            border: 2px solid transparent;
+        }
+        
+        .template-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .template-card.selected {
+            border-color: var(--accent-color);
+            background: rgba(49, 130, 206, 0.05);
+        }
+        
+        .template-name {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-bottom: 10px;
+        }
+        
+        .template-desc {
+            color: #718096;
+            font-size: 0.9rem;
+            line-height: 1.6;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line me-2"></i>
+                金融市场舆情与投资风险分析系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/sentiment">
+                            <i class="fas fa-comments me-1"></i>舆情监控
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/risk">
+                            <i class="fas fa-exclamation-triangle me-1"></i>风险分析
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/alerts">
+                            <i class="fas fa-bell me-1"></i>预警管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/reports">
+                            <i class="fas fa-file-alt me-1"></i>分析报告
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="mb-4">
+                    <i class="fas fa-file-alt me-2"></i>分析报告中心
+                </h3>
+            </div>
+        </div>
+
+        <div class="row mb-4">
+            <div class="col-md-4">
+                <div class="report-type-card selected" onclick="selectReportType('daily')" id="daily-card">
+                    <div class="report-type-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                        <i class="fas fa-calendar-day"></i>
+                    </div>
+                    <div class="report-type-title">日报</div>
+                    <div class="report-type-desc">自动生成前一交易日的市场分析报告</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="report-type-card" onclick="selectReportType('weekly')" id="weekly-card">
+                    <div class="report-type-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                        <i class="fas fa-calendar-week"></i>
+                    </div>
+                    <div class="report-type-title">周报</div>
+                    <div class="report-type-desc">每周一自动生成上周市场分析报告</div>
+                </div>
+            </div>
+            <div class="col-md-4">
+                <div class="report-type-card" onclick="selectReportType('custom')" id="custom-card">
+                    <div class="report-type-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <div class="report-type-title">自定义报告</div>
+                    <div class="report-type-desc">选择时间范围生成自定义分析报告</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="row">
+            <div class="col-lg-4">
+                <div class="report-config">
+                    <h5 class="mb-4">
+                        <i class="fas fa-cog me-2"></i>报告配置
+                    </h5>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">报告模板</label>
+                        <select class="form-select" id="reportTemplate" onchange="updateReportContent()">
+                            <option value="standard">标准模板</option>
+                            <option value="detailed">详细模板</option>
+                            <option value="brief">简要模板</option>
+                        </select>
+                    </div>
+                    
+                    <div class="mb-3" id="dateRangeSection" style="display: none;">
+                        <label class="form-label">开始日期</label>
+                        <input type="date" class="form-control mb-2" id="startDate">
+                        <label class="form-label">结束日期</label>
+                        <input type="date" class="form-control" id="endDate">
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">包含内容</label>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="includeSummary" checked>
+                            <label class="form-check-label" for="includeSummary">执行摘要</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="includeMarket" checked>
+                            <label class="form-check-label" for="includeMarket">市场总体情况</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="includeStocks" checked>
+                            <label class="form-check-label" for="includeStocks">重点股票分析</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="includeIndustry" checked>
+                            <label class="form-check-label" for="includeIndustry">行业分析</label>
+                        </div>
+                        <div class="form-check">
+                            <input class="form-check-input" type="checkbox" id="includeOutlook" checked>
+                            <label class="form-check-label" for="includeOutlook">后市展望</label>
+                        </div>
+                    </div>
+                    
+                    <button class="btn btn-primary w-100" onclick="generateReport()">
+                        <i class="fas fa-magic me-2"></i>生成报告
+                    </button>
+                </div>
+                
+                <div class="report-list mt-4">
+                    <h5 class="mb-3">
+                        <i class="fas fa-history me-2"></i>历史报告
+                    </h5>
+                    <div id="reportHistory">
+                    </div>
+                </div>
+            </div>
+            
+            <div class="col-lg-8">
+                <div class="report-preview" id="reportPreview">
+                    <div class="report-header">
+                        <div class="report-title">市场分析报告</div>
+                        <div class="report-date" id="reportDate">2024年1月6日</div>
+                    </div>
+                    
+                    <div class="report-section" id="summarySection">
+                        <div class="report-section-title">
+                            <i class="fas fa-clipboard-list me-2"></i>执行摘要
+                        </div>
+                        <div class="report-section-content" id="summaryContent">
+                            <p>今日市场整体表现平稳，主要指数小幅上涨。舆情方面，市场情绪整体偏乐观，正面舆情占比达到65%。风险指数较昨日下降3.5%，市场风险处于中等水平。建议投资者关注新能源、科技等高成长性行业的投资机会。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="report-section" id="marketSection">
+                        <div class="report-section-title">
+                            <i class="fas fa-chart-line me-2"></i>市场总体情况
+                        </div>
+                        <div class="report-section-content" id="marketContent">
+                            <p><strong>风险指数变化：</strong>今日市场风险指数为65.2，较昨日下降3.5%，市场风险水平有所缓解。</p>
+                            <p><strong>舆情热点回顾：</strong></p>
+                            <ul>
+                                <li>新能源板块受政策利好影响，市场关注度显著提升</li>
+                                <li>银行板块整体表现稳健，舆情风险较低</li>
+                                <li>科技股波动率有所上升，需关注短期风险</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="report-section" id="stocksSection">
+                        <div class="report-section-title">
+                            <i class="fas fa-chart-bar me-2"></i>重点股票分析
+                        </div>
+                        <div class="report-section-content" id="stocksContent">
+                            <p><strong>高风险股票提醒：</strong></p>
+                            <ul>
+                                <li>万科A (000002)：综合风险分78，舆情风险较高，建议谨慎关注</li>
+                                <li>比亚迪 (002594)：综合风险分68，市场波动率较大，注意风险控制</li>
+                            </ul>
+                            <p><strong>机会股票推荐：</strong></p>
+                            <ul>
+                                <li>贵州茅台 (600519)：综合风险分35，市场表现稳健，可考虑长期配置</li>
+                                <li>招商银行 (600036)：综合风险分48，基本面良好，具备投资价值</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="report-section" id="industrySection">
+                        <div class="report-section-title">
+                            <i class="fas fa-industry me-2"></i>行业分析
+                        </div>
+                        <div class="report-section-content" id="industryContent">
+                            <p><strong>低风险行业：</strong>银行、白酒、消费等行业风险水平较低，适合稳健型投资者配置。</p>
+                            <p><strong>高风险行业：</strong>房地产、科技等行业风险水平较高，建议谨慎配置，注意风险控制。</p>
+                            <p><strong>行业轮动趋势：</strong>资金从传统行业向新兴产业流动，新能源、科技等行业获得更多关注。</p>
+                        </div>
+                    </div>
+                    
+                    <div class="report-section" id="outlookSection">
+                        <div class="report-section-title">
+                            <i class="fas fa-lightbulb me-2"></i>后市展望与建议
+                        </div>
+                        <div class="report-section-content" id="outlookContent">
+                            <p><strong>短期展望：</strong>预计市场将维持震荡整理态势，关注政策面变化和资金流向。</p>
+                            <p><strong>中期展望：</strong>随着经济复苏和政策支持，市场有望迎来结构性机会，建议关注优质成长股。</p>
+                            <p><strong>投资建议：</strong></p>
+                            <ul>
+                                <li>保持适度仓位，控制风险</li>
+                                <li>关注政策导向，把握结构性机会</li>
+                                <li>优选基本面良好的优质个股</li>
+                                <li>做好风险管理，及时止盈止损</li>
+                            </ul>
+                        </div>
+                    </div>
+                    
+                    <div class="report-actions">
+                        <button class="btn-report btn-export" onclick="exportReport('pdf')">
+                            <i class="fas fa-file-pdf me-2"></i>导出PDF
+                        </button>
+                        <button class="btn-report btn-export" onclick="exportReport('word')">
+                            <i class="fas fa-file-word me-2"></i>导出Word
+                        </button>
+                        <button class="btn-report btn-template" onclick="showTemplateModal()">
+                            <i class="fas fa-palette me-2"></i>选择模板
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="refresh-btn" onclick="refreshData()" id="refreshBtn">
+        <i class="fas fa-sync-alt"></i>
+    </button>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="modal fade" id="templateModal" tabindex="-1">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">选择报告模板</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body">
+                    <div class="row">
+                        <div class="col-12 mb-3">
+                            <div class="template-card selected" onclick="selectTemplate('standard')">
+                                <div class="template-name">标准模板</div>
+                                <div class="template-desc">包含完整的报告内容，适合常规分析使用</div>
+                            </div>
+                        </div>
+                        <div class="col-12 mb-3">
+                            <div class="template-card" onclick="selectTemplate('detailed')">
+                                <div class="template-name">详细模板</div>
+                                <div class="template-desc">包含更详细的数据分析和图表，适合深度研究</div>
+                            </div>
+                        </div>
+                        <div class="col-12">
+                            <div class="template-card" onclick="selectTemplate('brief')">
+                                <div class="template-name">简要模板</div>
+                                <div class="template-desc">精简版报告，突出重点内容，适合快速浏览</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">取消</button>
+                    <button type="button" class="btn btn-primary" onclick="applyTemplate()">应用模板</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let currentReportType = 'daily';
+        let currentTemplate = 'standard';
+        
+        let reportHistory = [];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            updateReportDate();
+            fetchReportHistory();
+        });
+
+        function selectReportType(type) {
+            currentReportType = type;
+            
+            document.querySelectorAll('.report-type-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            document.getElementById(`${type}-card`).classList.add('selected');
+            
+            const dateRangeSection = document.getElementById('dateRangeSection');
+            if (type === 'custom') {
+                dateRangeSection.style.display = 'block';
+            } else {
+                dateRangeSection.style.display = 'none';
+            }
+            
+            updateReportDate();
+        }
+
+        function updateReportDate() {
+            const now = new Date();
+            const dateElement = document.getElementById('reportDate');
+            
+            if (currentReportType === 'daily') {
+                const yesterday = new Date(now);
+                yesterday.setDate(yesterday.getDate() - 1);
+                dateElement.textContent = yesterday.toLocaleDateString('zh-CN', { year: 'numeric', month: 'long', day: 'numeric' });
+            } else if (currentReportType === 'weekly') {
+                const lastWeek = new Date(now);
+                lastWeek.setDate(lastWeek.getDate() - 7);
+                const weekNumber = getWeekNumber(lastWeek);
+                dateElement.textContent = `${lastWeek.getFullYear()}年第${weekNumber}周`;
+            } else {
+                dateElement.textContent = '自定义时间范围';
+            }
+        }
+
+        function getWeekNumber(date) {
+            const d = new Date(Date.UTC(date.getFullYear(), date.getMonth(), date.getDate()));
+            const dayNum = d.getUTCDay() || 7;
+            d.setUTCDate(d.getUTCDate() + 4 - dayNum);
+            const yearStart = new Date(Date.UTC(d.getUTCFullYear(), 0, 1));
+            return Math.ceil((((d - yearStart) / 86400000) + 1) / 7);
+        }
+
+        function updateReportContent() {
+            currentTemplate = document.getElementById('reportTemplate').value;
+            
+            const templates = {
+                standard: {
+                    summary: '今日市场整体表现平稳，主要指数小幅上涨。舆情方面，市场情绪整体偏乐观，正面舆情占比达到65%。风险指数较昨日下降3.5%，市场风险处于中等水平。建议投资者关注新能源、科技等高成长性行业的投资机会。',
+                    market: '<p><strong>风险指数变化：</strong>今日市场风险指数为65.2，较昨日下降3.5%，市场风险水平有所缓解。</p><p><strong>舆情热点回顾：</strong></p><ul><li>新能源板块受政策利好影响，市场关注度显著提升</li><li>银行板块整体表现稳健，舆情风险较低</li><li>科技股波动率有所上升，需关注短期风险</li></ul>',
+                    stocks: '<p><strong>高风险股票提醒：</strong></p><ul><li>万科A (000002)：综合风险分78，舆情风险较高，建议谨慎关注</li><li>比亚迪 (002594)：综合风险分68，市场波动率较大，注意风险控制</li></ul><p><strong>机会股票推荐：</strong></p><ul><li>贵州茅台 (600519)：综合风险分35，市场表现稳健，可考虑长期配置</li><li>招商银行 (600036)：综合风险分48，基本面良好，具备投资价值</li></ul>',
+                    industry: '<p><strong>低风险行业：</strong>银行、白酒、消费等行业风险水平较低，适合稳健型投资者配置。</p><p><strong>高风险行业：</strong>房地产、科技等行业风险水平较高，建议谨慎配置，注意风险控制。</p><p><strong>行业轮动趋势：</strong>资金从传统行业向新兴产业流动，新能源、科技等行业获得更多关注。</p>',
+                    outlook: '<p><strong>短期展望：</strong>预计市场将维持震荡整理态势，关注政策面变化和资金流向。</p><p><strong>中期展望：</strong>随着经济复苏和政策支持，市场有望迎来结构性机会，建议关注优质成长股。</p><p><strong>投资建议：</strong></p><ul><li>保持适度仓位，控制风险</li><li>关注政策导向，把握结构性机会</li><li>优选基本面良好的优质个股</li><li>做好风险管理，及时止盈止损</li></ul>'
+                },
+                detailed: {
+                    summary: '今日市场整体表现平稳，主要指数小幅上涨。上证指数上涨0.5%，深证成指上涨0.7%，创业板指上涨0.9%。舆情方面，市场情绪整体偏乐观，正面舆情占比达到65%，中性舆情占比25%，负面舆情占比10%。风险指数较昨日下降3.5%，市场风险处于中等水平。成交量较昨日增加15%，市场活跃度有所提升。建议投资者关注新能源、科技等高成长性行业的投资机会，同时注意控制风险。',
+                    market: '<p><strong>风险指数变化：</strong>今日市场风险指数为65.2，较昨日下降3.5%，市场风险水平有所缓解。其中市场风险分58.0，舆情风险分72.0，流动性风险分45.0。</p><p><strong>舆情热点回顾：</strong></p><ul><li>新能源板块受政策利好影响，市场关注度显著提升，相关股票涨幅居前</li><li>银行板块整体表现稳健，舆情风险较低，多家银行获得机构增持</li><li>科技股波动率有所上升，需关注短期风险，部分个股出现技术性调整</li><li>消费板块表现分化，高端消费股表现较好，大众消费股承压</li></ul><p><strong>市场资金流向：</strong>北向资金净流入50亿元，主力资金净流入30亿元，市场情绪整体偏乐观。</p>',
+                    stocks: '<p><strong>高风险股票提醒：</strong></p><ul><li>万科A (000002)：综合风险分78，舆情风险分82，市场波动率70，建议谨慎关注</li><li>比亚迪 (002594)：综合风险分68，舆情风险分72，市场波动率65，注意风险控制</li><li>宁德时代 (300750)：综合风险分72，舆情风险分75，市场波动率68，短期波动较大</li></ul><p><strong>机会股票推荐：</strong></p><ul><li>贵州茅台 (600519)：综合风险分35，舆情风险分38，市场表现稳健，可考虑长期配置</li><li>招商银行 (600036)：综合风险分48，舆情风险分52，基本面良好，具备投资价值</li><li>工商银行 (601398)：综合风险分42，舆情风险分45，估值较低，安全边际较高</li></ul>',
+                    industry: '<p><strong>低风险行业：</strong>银行（风险分45）、白酒（风险分38）、消费（风险分42）等行业风险水平较低，适合稳健型投资者配置。</p><p><strong>高风险行业：</strong>房地产（风险分72）、科技（风险分70）、新能源（风险分65）等行业风险水平较高，建议谨慎配置，注意风险控制。</p><p><strong>行业轮动趋势：</strong>资金从传统行业向新兴产业流动，新能源、科技等行业获得更多关注。银行、消费等防御性行业获得资金流入，市场风格趋于均衡。</p><p><strong>行业估值分析：</strong>银行板块估值处于历史低位，具备配置价值；科技板块估值较高，需注意风险。</p>',
+                    outlook: '<p><strong>短期展望：</strong>预计市场将维持震荡整理态势，关注政策面变化和资金流向。技术面上，上证指数在3000点附近获得支撑，有望企稳回升。</p><p><strong>中期展望：</strong>随着经济复苏和政策支持，市场有望迎来结构性机会，建议关注优质成长股。预计二季度市场将迎来反弹机会，关注政策受益板块。</p><p><strong>投资建议：</strong></p><ul><li>保持适度仓位，控制风险，建议仓位控制在60%-70%</li><li>关注政策导向，把握结构性机会，重点关注新能源、科技等政策受益板块</li><li>优选基本面良好的优质个股，关注业绩确定性高的公司</li><li>做好风险管理，及时止盈止损，设置合理的止损位</li><li>分散投资，降低单一股票风险，建议配置3-5只股票</li></ul>'
+                },
+                brief: {
+                    summary: '今日市场整体表现平稳，风险指数下降3.5%，市场情绪偏乐观。',
+                    market: '<p>市场风险指数65.2，较昨日下降3.5%。舆情热点：新能源板块受政策利好影响，银行板块表现稳健。</p>',
+                    stocks: '<p>高风险股票：万科A(78)、比亚迪(68)。机会股票：贵州茅台(35)、招商银行(48)。</p>',
+                    industry: '<p>低风险行业：银行、白酒。高风险行业：房地产、科技。资金流向新兴产业。</p>',
+                    outlook: '<p>短期震荡整理，中期有望迎来结构性机会。建议控制仓位，关注优质成长股。</p>'
+                }
+            };
+            
+            const content = templates[currentTemplate];
+            document.getElementById('summaryContent').innerHTML = content.summary;
+            document.getElementById('marketContent').innerHTML = content.market;
+            document.getElementById('stocksContent').innerHTML = content.stocks;
+            document.getElementById('industryContent').innerHTML = content.industry;
+            document.getElementById('outlookContent').innerHTML = content.outlook;
+        }
+
+        // API基础URL - 自动检测当前主机地址
+        const API_BASE_URL = window.location.protocol + '//' + window.location.hostname + ':8000';
+        
+        function fetchReportHistory() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.style.display = 'flex';
+            
+            fetch(`${API_BASE_URL}/api/reports/history`)
+                .then(response => response.json())
+                .then(data => {
+                    reportHistory = data;
+                    renderReportHistory();
+                    loadingOverlay.style.display = 'none';
+                })
+                .catch(error => {
+                    console.error('获取历史报告失败:', error);
+                    loadingOverlay.style.display = 'none';
+                    // 如果API失败，使用模拟数据
+                    reportHistory = [
+                        {
+                            id: 1,
+                            title: '市场分析日报 - 2024-01-05',
+                            date: '2024-01-05',
+                            report_type: 'daily'
+                        },
+                        {
+                            id: 2,
+                            title: '市场分析日报 - 2024-01-04',
+                            date: '2024-01-04',
+                            report_type: 'daily'
+                        },
+                        {
+                            id: 3,
+                            title: '市场分析周报 - 2024年第1周',
+                            date: '2024-01-01',
+                            report_type: 'weekly'
+                        },
+                        {
+                            id: 4,
+                            title: '市场分析周报 - 2023年第52周',
+                            date: '2023-12-25',
+                            report_type: 'weekly'
+                        }
+                    ];
+                    renderReportHistory();
+                });
+        }
+        
+        function generateReport() {
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.style.display = 'flex';
+            
+            // 获取报告日期
+            let reportDate;
+            if (currentReportType === 'daily') {
+                const yesterday = new Date();
+                yesterday.setDate(yesterday.getDate() - 1);
+                reportDate = yesterday.toISOString().split('T')[0];
+            } else if (currentReportType === 'weekly') {
+                const lastWeek = new Date();
+                lastWeek.setDate(lastWeek.getDate() - 7);
+                reportDate = lastWeek.toISOString().split('T')[0];
+            } else {
+                const startDate = document.getElementById('startDate').value;
+                const endDate = document.getElementById('endDate').value;
+                if (!startDate || !endDate) {
+                    alert('请选择开始日期和结束日期');
+                    loadingOverlay.style.display = 'none';
+                    return;
+                }
+                reportDate = endDate;
+            }
+            
+            // 调用API生成报告
+            fetch(`${API_BASE_URL}/api/reports/generate`, {
+                method: 'POST',
+                headers: {
+                    'Content-Type': 'application/json'
+                },
+                body: JSON.stringify({
+                    report_type: currentReportType,
+                    template: currentTemplate,
+                    report_date: reportDate
+                })
+            })
+            .then(response => response.json())
+            .then(data => {
+                if (data.success) {
+                    // 更新报告内容
+                    updateReportContent();
+                    // 更新历史报告列表
+                    fetchReportHistory();
+                    // 显示成功消息
+                    alert('报告生成成功！');
+                } else {
+                    alert('报告生成失败：' + (data.error || '未知错误'));
+                }
+            })
+            .catch(error => {
+                console.error('生成报告失败:', error);
+                alert('生成报告失败：' + error.message);
+            })
+            .finally(() => {
+                loadingOverlay.style.display = 'none';
+            });
+        }
+
+        function exportReport(format) {
+            if (format === 'pdf') {
+                alert('正在导出PDF报告...');
+            } else if (format === 'word') {
+                alert('正在导出Word报告...');
+            }
+        }
+
+        function showTemplateModal() {
+            const modal = new bootstrap.Modal(document.getElementById('templateModal'));
+            modal.show();
+        }
+
+        function selectTemplate(template) {
+            currentTemplate = template;
+            
+            document.querySelectorAll('.template-card').forEach(card => {
+                card.classList.remove('selected');
+            });
+            event.currentTarget.classList.add('selected');
+        }
+
+        function applyTemplate() {
+            document.getElementById('reportTemplate').value = currentTemplate;
+            updateReportContent();
+            
+            const modal = bootstrap.Modal.getInstance(document.getElementById('templateModal'));
+            modal.hide();
+        }
+
+        function renderReportHistory() {
+            const container = document.getElementById('reportHistory');
+            
+            if (reportHistory.length === 0) {
+                container.innerHTML = '<div class="text-center py-4 text-muted">暂无历史报告</div>';
+                return;
+            }
+            
+            container.innerHTML = reportHistory.map(report => `
+                <div class="report-list-item">
+                    <div class="report-list-info">
+                        <div class="report-list-title">${report.title}</div>
+                        <div class="report-list-meta">
+                            <i class="fas fa-calendar me-1"></i>${report.date}
+                            <span class="ms-3">
+                                <i class="fas fa-tag me-1"></i>
+                                ${report.report_type === 'daily' ? '日报' : '周报'}
+                            </span>
+                        </div>
+                    </div>
+                    <div class="report-list-actions">
+                        <button class="btn-list-action btn-view" onclick="viewReport(${report.id})"><i class="fas fa-eye"></i></button>
+                        <button class="btn-list-action btn-download" onclick="downloadReport(${report.id})"><i class="fas fa-download"></i></button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function viewReport(id) {
+            const report = reportHistory.find(r => r.id === id);
+            if (!report) {
+                alert('报告不存在');
+                return;
+            }
+            
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            loadingOverlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                currentReportType = report.type;
+                
+                document.querySelectorAll('.report-type-card').forEach(card => {
+                    card.classList.remove('selected');
+                });
+                document.getElementById(`${report.type}-card`).classList.add('selected');
+                
+                const dateRangeSection = document.getElementById('dateRangeSection');
+                if (report.type === 'custom') {
+                    dateRangeSection.style.display = 'block';
+                } else {
+                    dateRangeSection.style.display = 'none';
+                }
+                
+                updateReportDate();
+                updateReportContent();
+                
+                loadingOverlay.style.display = 'none';
+            }, 500);
+        }
+
+        function downloadReport(id) {
+            const report = reportHistory.find(r => r.id === id);
+            if (!report) {
+                alert('报告不存在');
+                return;
+            }
+            
+            const reportContent = generateReportContent(report);
+            const blob = new Blob([reportContent], { type: 'text/plain;charset=utf-8' });
+            const url = URL.createObjectURL(blob);
+            
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = `${report.title}.txt`;
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
+        }
+
+        function generateReportContent(report) {
+            const templates = {
+                standard: {
+                    summary: '今日市场整体表现平稳，主要指数小幅上涨。舆情方面，市场情绪整体偏乐观，正面舆情占比达到65%。风险指数较昨日下降3.5%，市场风险处于中等水平。建议投资者关注新能源、科技等高成长性行业的投资机会。',
+                    market: '<p><strong>风险指数变化：</strong>今日市场风险指数为65.2，较昨日下降3.5%，市场风险水平有所缓解。</p><p><strong>舆情热点回顾：</strong></p><ul><li>新能源板块受政策利好影响，市场关注度显著提升</li><li>银行板块整体表现稳健，舆情风险较低</li><li>科技股波动率有所上升，需关注短期风险</li></ul>',
+                    stocks: '<p><strong>高风险股票提醒：</strong></p><ul><li>万科A (000002)：综合风险分78，舆情风险较高，建议谨慎关注</li><li>比亚迪 (002594)：综合风险分68，市场波动率较大，注意风险控制</li></ul><p><strong>机会股票推荐：</strong></p><ul><li>贵州茅台 (600519)：综合风险分35，市场表现稳健，可考虑长期配置</li><li>招商银行 (600036)：综合风险分48，基本面良好，具备投资价值</li></ul>',
+                    industry: '<p><strong>低风险行业：</strong>银行、白酒、消费等行业风险水平较低，适合稳健型投资者配置。</p><p><strong>高风险行业：</strong>房地产、科技等行业风险水平较高，建议谨慎配置，注意风险控制。</p><p><strong>行业轮动趋势：</strong>资金从传统行业向新兴产业流动，新能源、科技等行业获得更多关注。</p>',
+                    outlook: '<p><strong>短期展望：</strong>预计市场将维持震荡整理态势，关注政策面变化和资金流向。</p><p><strong>中期展望：</strong>随着经济复苏和政策支持，市场有望迎来结构性机会，建议关注优质成长股。</p><p><strong>投资建议：</strong></p><ul><li>保持适度仓位，控制风险</li><li>关注政策导向，把握结构性机会</li><li>优选基本面良好的优质个股</li><li>做好风险管理，及时止盈止损</li></ul>'
+                },
+                detailed: {
+                    summary: '今日市场整体表现平稳，主要指数小幅上涨。上证指数上涨0.5%，深证成指上涨0.7%，创业板指上涨0.9%。舆情方面，市场情绪整体偏乐观，正面舆情占比达到65%，中性舆情占比25%，负面舆情占比10%。风险指数较昨日下降3.5%，市场风险处于中等水平。成交量较昨日增加15%，市场活跃度有所提升。建议投资者关注新能源、科技等高成长性行业的投资机会，同时注意控制风险。',
+                    market: '<p><strong>风险指数变化：</strong>今日市场风险指数为65.2，较昨日下降3.5%，市场风险水平有所缓解。其中市场风险分58.0，舆情风险分72.0，流动性风险分45.0。</p><p><strong>舆情热点回顾：</strong></p><ul><li>新能源板块受政策利好影响，市场关注度显著提升，相关股票涨幅居前</li><li>银行板块整体表现稳健，舆情风险较低，多家银行获得机构增持</li><li>科技股波动率有所上升，需关注短期风险，部分个股出现技术性调整</li><li>消费板块表现分化，高端消费股表现较好，大众消费股承压</li></ul><p><strong>市场资金流向：</strong>北向资金净流入50亿元，主力资金净流入30亿元，市场情绪整体偏乐观。</p>',
+                    stocks: '<p><strong>高风险股票提醒：</strong></p><ul><li>万科A (000002)：综合风险分78，舆情风险分82，市场波动率70，建议谨慎关注</li><li>比亚迪 (002594)：综合风险分68，舆情风险分72，市场波动率65，注意风险控制</li><li>宁德时代 (300750)：综合风险分72，舆情风险分75，市场波动率68，短期波动较大</li></ul><p><strong>机会股票推荐：</strong></p><ul><li>贵州茅台 (600519)：综合风险分35，舆情风险分38，市场表现稳健，可考虑长期配置</li><li>招商银行 (600036)：综合风险分48，舆情风险分52，基本面良好，具备投资价值</li><li>工商银行 (601398)：综合风险分42，舆情风险分45，估值较低，安全边际较高</li></ul>',
+                    industry: '<p><strong>低风险行业：</strong>银行（风险分45）、白酒（风险分38）、消费（风险分42）等行业风险水平较低，适合稳健型投资者配置。</p><p><strong>高风险行业：</strong>房地产（风险分72）、科技（风险分70）、新能源（风险分65）等行业风险水平较高，建议谨慎配置，注意风险控制。</p><p><strong>行业轮动趋势：</strong>资金从传统行业向新兴产业流动，新能源、科技等行业获得更多关注。银行、消费等防御性行业获得资金流入，市场风格趋于均衡。</p><p><strong>行业估值分析：</strong>银行板块估值处于历史低位，具备配置价值；科技板块估值较高，需注意风险。</p>',
+                    outlook: '<p><strong>短期展望：</strong>预计市场将维持震荡整理态势，关注政策面变化和资金流向。技术面上，上证指数在3000点附近获得支撑，有望企稳回升。</p><p><strong>中期展望：</strong>随着经济复苏和政策支持，市场有望迎来结构性机会，建议关注优质成长股。预计二季度市场将迎来反弹机会，关注政策受益板块。</p><p><strong>投资建议：</strong></p><ul><li>保持适度仓位，控制风险，建议仓位控制在60%-70%</li><li>关注政策导向，把握结构性机会，重点关注新能源、科技等政策受益板块</li><li>优选基本面良好的优质个股，关注业绩确定性高的公司</li><li>做好风险管理，及时止盈止损，设置合理的止损位</li><li>分散投资，降低单一股票风险，建议配置3-5只股票</li></ul>'
+                },
+                brief: {
+                    summary: '今日市场整体表现平稳，风险指数下降3.5%，市场情绪偏乐观。',
+                    market: '<p>市场风险指数65.2，较昨日下降3.5%。舆情热点：新能源板块受政策利好影响，银行板块表现稳健。</p>',
+                    stocks: '<p>高风险股票：万科A(78)、比亚迪(68)。机会股票：贵州茅台(35)、招商银行(48)。</p>',
+                    industry: '<p>低风险行业：银行、白酒。高风险行业：房地产、科技。资金流向新兴产业。</p>',
+                    outlook: '<p>短期震荡整理，中期有望迎来结构性机会。建议控制仓位，关注优质成长股。</p>'
+                }
+            };
+            
+            const content = templates[currentTemplate];
+            return `
+========================================
+${report.title}
+========================================
+
+执行摘要
+${content.summary}
+
+市场总体情况
+${content.market}
+
+重点股票分析
+${content.stocks}
+
+行业分析
+${content.industry}
+
+后市展望与建议
+${content.outlook}
+
+========================================
+生成时间：${new Date().toLocaleString('zh-CN')}
+========================================
+            `;
+        }
+
+        function refreshData() {
+            const refreshBtn = document.getElementById('refreshBtn');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            refreshBtn.classList.add('refreshing');
+            loadingOverlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                updateReportDate();
+                updateReportContent();
+                
+                refreshBtn.classList.remove('refreshing');
+                loadingOverlay.style.display = 'none';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

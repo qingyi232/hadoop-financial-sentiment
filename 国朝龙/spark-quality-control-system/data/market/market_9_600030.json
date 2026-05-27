@@ -1,0 +1,12 @@
+{
+  "id": "market_9_600030",
+  "source": "market",
+  "stock_code": "600030",
+  "stock_name": "中信证券",
+  "sector": "金融",
+  "price": 10.03,
+  "change": -0.06,
+  "change_percent": -0.59,
+  "volume": 37212247,
+  "timestamp": "2025-11-15T08:09:06.440368"
+}

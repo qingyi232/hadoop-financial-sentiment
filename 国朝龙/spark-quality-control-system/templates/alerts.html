@@ -1,0 +1,1209 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>预警管理中心 - 金融市场舆情与投资风险分析系统</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" rel="stylesheet">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <style>
+        :root {
+            --primary-color: #1a365d;
+            --secondary-color: #2c5282;
+            --accent-color: #3182ce;
+            --success-color: #38a169;
+            --warning-color: #d69e2e;
+            --danger-color: #e53e3e;
+            --light-bg: #f7fafc;
+            --dark-text: #2d3748;
+        }
+        
+        body {
+            font-family: 'Microsoft YaHei', 'PingFang SC', sans-serif;
+            background-color: var(--light-bg);
+            color: var(--dark-text);
+        }
+        
+        .navbar {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+        }
+        
+        .navbar-brand {
+            font-weight: bold;
+            font-size: 1.5rem;
+        }
+        
+        .nav-link {
+            color: rgba(255,255,255,0.9) !important;
+            transition: all 0.3s;
+        }
+        
+        .nav-link:hover, .nav-link.active {
+            color: white !important;
+            background-color: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        
+        .nav-tabs {
+            border-bottom: 2px solid var(--accent-color);
+            margin-bottom: 20px;
+        }
+        
+        .nav-tabs .nav-link {
+            color: var(--dark-text);
+            border: none;
+            border-bottom: 3px solid transparent;
+            padding: 12px 24px;
+            font-weight: 500;
+            transition: all 0.3s;
+        }
+        
+        .nav-tabs .nav-link:hover {
+            border-bottom-color: var(--accent-color);
+            color: var(--accent-color);
+        }
+        
+        .nav-tabs .nav-link.active {
+            background: white;
+            color: var(--accent-color);
+            border-bottom-color: var(--accent-color);
+            font-weight: 600;
+        }
+        
+        .stat-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+            cursor: pointer;
+        }
+        
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .stat-icon {
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 24px;
+            color: white;
+            margin-bottom: 15px;
+        }
+        
+        .stat-value {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+        
+        .stat-label {
+            color: #718096;
+            font-size: 0.9rem;
+        }
+        
+        .chart-container {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            min-height: 350px;
+            max-height: 500px;
+            overflow: hidden;
+        }
+        
+        canvas {
+            max-height: 450px !important;
+        }
+        
+        .chart-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .chart-title {
+            font-size: 1.2rem;
+            font-weight: bold;
+            color: var(--primary-color);
+        }
+        
+        .alert-list {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .alert-item {
+            padding: 15px;
+            border-left: 4px solid;
+            margin-bottom: 10px;
+            background: var(--light-bg);
+            border-radius: 5px;
+            transition: all 0.3s;
+        }
+        
+        .alert-item:hover {
+            background: white;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .alert-item.high {
+            border-left-color: var(--danger-color);
+        }
+        
+        .alert-item.medium {
+            border-left-color: var(--warning-color);
+        }
+        
+        .alert-item.low {
+            border-left-color: var(--success-color);
+        }
+        
+        .alert-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .alert-level {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            font-weight: 600;
+        }
+        
+        .alert-level-icon {
+            width: 24px;
+            height: 24px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 12px;
+        }
+        
+        .alert-level-icon.high {
+            background: var(--danger-color);
+        }
+        
+        .alert-level-icon.medium {
+            background: var(--warning-color);
+        }
+        
+        .alert-level-icon.low {
+            background: var(--success-color);
+        }
+        
+        .alert-content {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+        
+        .alert-info {
+            flex: 1;
+        }
+        
+        .alert-stock {
+            font-weight: bold;
+            color: var(--primary-color);
+            margin-right: 10px;
+        }
+        
+        .alert-reason {
+            color: #718096;
+        }
+        
+        .alert-time {
+            color: #718096;
+            font-size: 0.85rem;
+            min-width: 120px;
+            text-align: right;
+        }
+        
+        .alert-actions {
+            display: flex;
+            gap: 8px;
+        }
+        
+        .btn-action {
+            padding: 5px 12px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-handle {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-handle:hover {
+            background: var(--secondary-color);
+        }
+        
+        .btn-ignore {
+            background: #cbd5e0;
+            color: var(--dark-text);
+        }
+        
+        .btn-ignore:hover {
+            background: #a0aec0;
+        }
+        
+        .btn-view {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .btn-view:hover {
+            background: #2f855a;
+        }
+        
+        .rule-card {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+        
+        .rule-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+        }
+        
+        .rule-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+        
+        .rule-name {
+            font-weight: bold;
+            font-size: 1.1rem;
+            color: var(--primary-color);
+        }
+        
+        .rule-status {
+            padding: 5px 15px;
+            border-radius: 15px;
+            font-size: 0.85rem;
+            font-weight: 500;
+        }
+        
+        .rule-status.active {
+            background: #c6f6d5;
+            color: #276749;
+        }
+        
+        .rule-status.inactive {
+            background: #fed7d7;
+            color: #c53030;
+        }
+        
+        .rule-description {
+            color: #718096;
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+        
+        .rule-threshold {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .rule-threshold label {
+            min-width: 80px;
+            font-weight: 500;
+        }
+        
+        .rule-threshold input {
+            width: 100px;
+            padding: 5px 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 5px;
+        }
+        
+        .rule-actions {
+            display: flex;
+            gap: 10px;
+        }
+        
+        .btn-rule {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        
+        .btn-enable {
+            background: var(--success-color);
+            color: white;
+        }
+        
+        .btn-enable:hover {
+            background: #2f855a;
+        }
+        
+        .btn-disable {
+            background: var(--danger-color);
+            color: white;
+        }
+        
+        .btn-disable:hover {
+            background: #c53030;
+        }
+        
+        .btn-save {
+            background: var(--accent-color);
+            color: white;
+        }
+        
+        .btn-save:hover {
+            background: var(--secondary-color);
+        }
+        
+        .refresh-btn {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--accent-color);
+            color: white;
+            border: none;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.2);
+            cursor: pointer;
+            font-size: 20px;
+            transition: all 0.3s;
+        }
+        
+        .refresh-btn:hover {
+            background: var(--secondary-color);
+            transform: scale(1.1);
+        }
+        
+        .refreshing {
+            animation: spin 1s linear infinite;
+        }
+        
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+        
+        .loading-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(255,255,255,0.8);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 9999;
+        }
+        
+        .spinner {
+            width: 50px;
+            height: 50px;
+            border: 5px solid #f3f3f3;
+            border-top: 5px solid var(--accent-color);
+            border-radius: 50%;
+            animation: spin 1s linear infinite;
+        }
+        
+        .filter-section {
+            background: white;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.1);
+        }
+        
+        .tab-content {
+            display: none;
+        }
+        
+        .tab-content.active {
+            display: block;
+        }
+        
+        .pagination-container {
+            display: flex;
+            justify-content: center;
+            margin-top: 20px;
+        }
+        
+        .page-info {
+            display: flex;
+            align-items: center;
+            margin: 0 15px;
+            color: #718096;
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar navbar-expand-lg navbar-dark">
+        <div class="container-fluid">
+            <a class="navbar-brand" href="/">
+                <i class="fas fa-chart-line me-2"></i>
+                金融市场舆情与投资风险分析系统
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navbarNav">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="collapse navbar-collapse" id="navbarNav">
+                <ul class="navbar-nav ms-auto">
+                    <li class="nav-item">
+                        <a class="nav-link" href="/dashboard">
+                            <i class="fas fa-tachometer-alt me-1"></i>首页
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/sentiment">
+                            <i class="fas fa-comments me-1"></i>舆情监控
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/risk">
+                            <i class="fas fa-exclamation-triangle me-1"></i>风险分析
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link active" href="/alerts">
+                            <i class="fas fa-bell me-1"></i>预警管理
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link" href="/reports">
+                            <i class="fas fa-file-alt me-1"></i>分析报告
+                        </a>
+                    </li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <div class="container-fluid mt-4">
+        <div class="row">
+            <div class="col-12">
+                <h3 class="mb-4">
+                    <i class="fas fa-bell me-2"></i>预警管理中心
+                </h3>
+            </div>
+        </div>
+
+        <ul class="nav nav-tabs" id="alertTabs">
+            <li class="nav-item">
+                <a class="nav-link active" data-tab="dashboard" onclick="switchTab('dashboard')">
+                    <i class="fas fa-chart-pie me-1"></i>预警看板
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-tab="list" onclick="switchTab('list')">
+                    <i class="fas fa-list me-1"></i>预警列表
+                </a>
+            </li>
+            <li class="nav-item">
+                <a class="nav-link" data-tab="rules" onclick="switchTab('rules')">
+                    <i class="fas fa-cog me-1"></i>规则管理
+                </a>
+            </li>
+        </ul>
+
+        <div id="dashboard-tab" class="tab-content active">
+            <div class="row">
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="fas fa-bell"></i>
+                        </div>
+                        <div class="stat-value" id="totalAlerts">24</div>
+                        <div class="stat-label">今日预警总数</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <i class="fas fa-exclamation-circle"></i>
+                        </div>
+                        <div class="stat-value" id="highAlerts">5</div>
+                        <div class="stat-label">高级预警</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-value" id="pendingAlerts">18</div>
+                        <div class="stat-label">待处理预警</div>
+                    </div>
+                </div>
+                <div class="col-md-3">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b, #38f9d7);">
+                            <i class="fas fa-check-circle"></i>
+                        </div>
+                        <div class="stat-value" id="handledAlerts">6</div>
+                        <div class="stat-label">已处理预警</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row mt-4">
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-bar me-2"></i>预警级别分布
+                            </div>
+                        </div>
+                        <canvas id="alertLevelChart"></canvas>
+                    </div>
+                </div>
+                <div class="col-lg-6">
+                    <div class="chart-container">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-chart-pie me-2"></i>处理状态统计
+                            </div>
+                        </div>
+                        <canvas id="alertStatusChart"></canvas>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="alert-list">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-list me-2"></i>最新预警
+                            </div>
+                        </div>
+                        <div id="latestAlertsContainer">
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="list-tab" class="tab-content">
+            <div class="row">
+                <div class="col-12">
+                    <div class="filter-section">
+                        <div class="row g-3">
+                            <div class="col-md-3">
+                                <label class="form-label">预警级别</label>
+                                <select class="form-select" id="levelFilter" onchange="filterAlerts()">
+                                    <option value="all">全部级别</option>
+                                    <option value="high">高级</option>
+                                    <option value="medium">中级</option>
+                                    <option value="low">低级</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">处理状态</label>
+                                <select class="form-select" id="statusFilter" onchange="filterAlerts()">
+                                    <option value="all">全部状态</option>
+                                    <option value="pending">待处理</option>
+                                    <option value="handled">已处理</option>
+                                    <option value="ignored">已忽略</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">时间范围</label>
+                                <select class="form-select" id="timeFilter" onchange="filterAlerts()">
+                                    <option value="today">今天</option>
+                                    <option value="week">最近7天</option>
+                                    <option value="month" selected>最近30天</option>
+                                </select>
+                            </div>
+                            <div class="col-md-3">
+                                <label class="form-label">搜索</label>
+                                <input type="text" class="form-control" id="searchInput" placeholder="输入股票代码或名称" onkeyup="filterAlerts()">
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div class="alert-list">
+                        <div class="chart-header">
+                            <div class="chart-title">
+                                <i class="fas fa-list me-2"></i>预警列表
+                            </div>
+                        </div>
+                        <div id="alertListContainer">
+                        </div>
+                        <div class="pagination-container">
+                            <button class="btn btn-outline-primary" id="prevPage" onclick="changePage(-1)" disabled>
+                                <i class="fas fa-chevron-left me-1"></i>上一页
+                            </button>
+                            <span class="page-info">
+                                第 <span id="currentPage">1</span> 页，共 <span id="totalPages">1</span> 页
+                            </span>
+                            <button class="btn btn-outline-primary" id="nextPage" onclick="changePage(1)" disabled>
+                                下一页<i class="fas fa-chevron-right ms-1"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="rules-tab" class="tab-content">
+            <div class="row">
+                <div class="col-12">
+                    <div class="filter-section">
+                        <div class="row align-items-center">
+                            <div class="col-md-6">
+                                <h5 class="mb-0">
+                                    <i class="fas fa-cog me-2"></i>预警规则管理
+                                </h5>
+                            </div>
+                            <div class="col-md-6 text-end">
+                                <button class="btn btn-primary" onclick="showAddRuleModal()">
+                                    <i class="fas fa-plus me-1"></i>添加规则
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="row">
+                <div class="col-12">
+                    <div id="rulesContainer">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <button class="refresh-btn" onclick="refreshData()" id="refreshBtn">
+        <i class="fas fa-sync-alt"></i>
+    </button>
+
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+    </div>
+
+    <div class="modal fade" id="alertDetailModal" tabindex="-1">
+        <div class="modal-dialog modal-lg">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h5 class="modal-title">预警详情</h5>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+                </div>
+                <div class="modal-body" id="alertDetailContent">
+                </div>
+                <div class="modal-footer">
+                    <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">关闭</button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        let alertLevelChart = null;
+        let alertStatusChart = null;
+        let currentPage = 1;
+        const itemsPerPage = 10;
+        let filteredAlerts = [];
+        let allAlerts = [];
+
+        const alertRules = [
+            {
+                id: 1,
+                name: '股价波动率预警',
+                description: '当股票日波动率超过设定阈值时触发预警',
+                threshold: 5,
+                thresholdLabel: '波动率阈值 (%)',
+                active: true
+            },
+            {
+                id: 2,
+                name: '舆情风险预警',
+                description: '当股票舆情风险分超过设定阈值时触发预警',
+                threshold: 70,
+                thresholdLabel: '风险分阈值',
+                active: true
+            },
+            {
+                id: 3,
+                name: '综合风险预警',
+                description: '当股票综合风险分超过设定阈值时触发预警',
+                threshold: 75,
+                thresholdLabel: '风险分阈值',
+                active: true
+            },
+            {
+                id: 4,
+                name: '负面舆情激增预警',
+                description: '当股票负面舆情数量在短时间内激增时触发预警',
+                threshold: 10,
+                thresholdLabel: '负面舆情数量',
+                active: false
+            },
+            {
+                id: 5,
+                name: '行业风险传导预警',
+                description: '当相关行业风险分超过设定阈值时触发预警',
+                threshold: 80,
+                thresholdLabel: '行业风险分阈值',
+                active: true
+            }
+        ];
+
+        document.addEventListener('DOMContentLoaded', function() {
+            generateMockAlerts();
+            initCharts();
+            renderLatestAlerts();
+            renderAlertList();
+            renderRules();
+        });
+
+        function generateMockAlerts() {
+            const levels = ['high', 'medium', 'low'];
+            const statuses = ['pending', 'handled', 'ignored'];
+            const stocks = [
+                { code: '000001', name: '平安银行' },
+                { code: '000002', name: '万科A' },
+                { code: '600000', name: '浦发银行' },
+                { code: '600036', name: '招商银行' },
+                { code: '600519', name: '贵州茅台' },
+                { code: '601318', name: '中国平安' },
+                { code: '601398', name: '工商银行' },
+                { code: '000858', name: '五粮液' },
+                { code: '002594', name: '比亚迪' },
+                { code: '300750', name: '宁德时代' }
+            ];
+            const reasons = [
+                '股价波动率异常',
+                '舆情风险分过高',
+                '综合风险分超过阈值',
+                '负面舆情激增',
+                '行业风险传导',
+                '流动性风险增加',
+                '市场情绪恶化',
+                '技术指标预警'
+            ];
+
+            allAlerts = [];
+            const now = new Date();
+            
+            for (let i = 0; i < 50; i++) {
+                const hoursAgo = Math.floor(Math.random() * 72);
+                const date = new Date(now);
+                date.setHours(date.getHours() - hoursAgo);
+                
+                const level = levels[Math.floor(Math.random() * levels.length)];
+                const stock = stocks[Math.floor(Math.random() * stocks.length)];
+                
+                allAlerts.push({
+                    id: i + 1,
+                    level: level,
+                    status: statuses[Math.floor(Math.random() * statuses.length)],
+                    stockCode: stock.code,
+                    stockName: stock.name,
+                    reason: reasons[Math.floor(Math.random() * reasons.length)],
+                    time: date.toISOString(),
+                    details: `检测到${stock.name}(${stock.code})出现异常情况，${reasons[Math.floor(Math.random() * reasons.length)]}，建议及时关注并采取相应措施。`
+                });
+            }
+            
+            allAlerts.sort((a, b) => new Date(b.time) - new Date(a.time));
+            filteredAlerts = [...allAlerts];
+        }
+
+        function initCharts() {
+            initAlertLevelChart();
+            initAlertStatusChart();
+        }
+
+        function initAlertLevelChart() {
+            const ctx = document.getElementById('alertLevelChart').getContext('2d');
+            
+            alertLevelChart = new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['高级', '中级', '低级'],
+                    datasets: [{
+                        label: '预警数量',
+                        data: [5, 12, 7],
+                        backgroundColor: [
+                            'rgba(229, 62, 62, 0.8)',
+                            'rgba(214, 158,46, 0.8)',
+                            'rgba(56, 161, 105, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(229, 62, 62, 1)',
+                            'rgba(214, 158,46, 1)',
+                            'rgba(56, 161, 105, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 2,
+                    plugins: {
+                        legend: {
+                            display: false
+                        }
+                    },
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+
+        function initAlertStatusChart() {
+            const ctx = document.getElementById('alertStatusChart').getContext('2d');
+            
+            alertStatusChart = new Chart(ctx, {
+                type: 'doughnut',
+                data: {
+                    labels: ['待处理', '已处理', '已忽略'],
+                    datasets: [{
+                        data: [18, 6, 0],
+                        backgroundColor: [
+                            'rgba(49, 130, 206, 0.8)',
+                            'rgba(56, 161, 105, 0.8)',
+                            'rgba(160, 174, 192, 0.8)'
+                        ],
+                        borderColor: [
+                            'rgba(49, 130, 206, 1)',
+                            'rgba(56, 161, 105, 1)',
+                            'rgba(160, 174, 192, 1)'
+                        ],
+                        borderWidth: 2
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: true,
+                    aspectRatio: 1.5,
+                    plugins: {
+                        legend: {
+                            position: 'bottom'
+                        }
+                    }
+                }
+            });
+        }
+
+        function renderLatestAlerts() {
+            const container = document.getElementById('latestAlertsContainer');
+            const latestAlerts = allAlerts.slice(0, 5);
+            
+            container.innerHTML = latestAlerts.map(alert => `
+                <div class="alert-item ${alert.level}">
+                    <div class="alert-header">
+                        <div class="alert-level">
+                            <span class="alert-level-icon ${alert.level}">
+                                ${alert.level === 'high' ? '!' : alert.level === 'medium' ? '!' : 'i'}
+                            </span>
+                            <span>${alert.level === 'high' ? '高级' : alert.level === 'medium' ? '中级' : '低级'}</span>
+                        </div>
+                        <span class="text-muted">${new Date(alert.time).toLocaleString('zh-CN')}</span>
+                    </div>
+                    <div class="alert-content">
+                        <div class="alert-info">
+                            <span class="alert-stock">${alert.stockCode} ${alert.stockName}</span>
+                            <span class="alert-reason">${alert.reason}</span>
+                        </div>
+                        <div class="alert-actions">
+                            <button class="btn-action btn-view" onclick="showAlertDetail(${alert.id})">查看</button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderAlertList() {
+            const container = document.getElementById('alertListContainer');
+            const totalPages = Math.ceil(filteredAlerts.length / itemsPerPage);
+            
+            if (totalPages === 0) {
+                container.innerHTML = '<div class="text-center py-4 text-muted">暂无预警数据</div>';
+                document.getElementById('currentPage').textContent = 1;
+                document.getElementById('totalPages').textContent = 1;
+                document.getElementById('prevPage').disabled = true;
+                document.getElementById('nextPage').disabled = true;
+                return;
+            }
+            
+            const startIndex = (currentPage - 1) * itemsPerPage;
+            const endIndex = startIndex + itemsPerPage;
+            const pageAlerts = filteredAlerts.slice(startIndex, endIndex);
+            
+            container.innerHTML = pageAlerts.map(alert => `
+                <div class="alert-item ${alert.level}">
+                    <div class="alert-header">
+                        <div class="alert-level">
+                            <span class="alert-level-icon ${alert.level}">
+                                ${alert.level === 'high' ? '!' : alert.level === 'medium' ? '!' : 'i'}
+                            </span>
+                            <span>${alert.level === 'high' ? '高级' : alert.level === 'medium' ? '中级' : '低级'}</span>
+                        </div>
+                        <span class="text-muted">${new Date(alert.time).toLocaleString('zh-CN')}</span>
+                    </div>
+                    <div class="alert-content">
+                        <div class="alert-info">
+                            <span class="alert-stock">${alert.stockCode} ${alert.stockName}</span>
+                            <span class="alert-reason">${alert.reason}</span>
+                        </div>
+                        <div class="alert-time">
+                            ${alert.status === 'pending' ? '待处理' : alert.status === 'handled' ? '已处理' : '已忽略'}
+                        </div>
+                    </div>
+                    <div class="alert-actions">
+                        ${alert.status === 'pending' ? `
+                            <button class="btn-action btn-handle" onclick="handleAlert(${alert.id})">处理</button>
+                            <button class="btn-action btn-ignore" onclick="ignoreAlert(${alert.id})">忽略</button>
+                        ` : ''}
+                        <button class="btn-action btn-view" onclick="showAlertDetail(${alert.id})">详情</button>
+                    </div>
+                </div>
+            `).join('');
+            
+            document.getElementById('currentPage').textContent = currentPage;
+            document.getElementById('totalPages').textContent = totalPages;
+            document.getElementById('prevPage').disabled = currentPage === 1;
+            document.getElementById('nextPage').disabled = currentPage === totalPages;
+        }
+
+        function renderRules() {
+            const container = document.getElementById('rulesContainer');
+            
+            container.innerHTML = alertRules.map(rule => `
+                <div class="rule-card">
+                    <div class="rule-header">
+                        <div class="rule-name">${rule.name}</div>
+                        <span class="rule-status ${rule.active ? 'active' : 'inactive'}">
+                            ${rule.active ? '已启用' : '已禁用'}
+                        </span>
+                    </div>
+                    <div class="rule-description">${rule.description}</div>
+                    <div class="rule-threshold">
+                        <label>${rule.thresholdLabel}:</label>
+                        <input type="number" value="${rule.threshold}" id="threshold-${rule.id}">
+                    </div>
+                    <div class="rule-actions">
+                        ${rule.active ? `
+                            <button class="btn-rule btn-disable" onclick="toggleRule(${rule.id})">
+                                <i class="fas fa-ban me-1"></i>禁用
+                            </button>
+                        ` : `
+                            <button class="btn-rule btn-enable" onclick="toggleRule(${rule.id})">
+                                <i class="fas fa-check me-1"></i>启用
+                            </button>
+                        `}
+                        <button class="btn-rule btn-save" onclick="saveRuleThreshold(${rule.id})">
+                            <i class="fas fa-save me-1"></i>保存
+                        </button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function switchTab(tabName) {
+            document.querySelectorAll('.nav-tabs .nav-link').forEach(link => {
+                link.classList.remove('active');
+            });
+            document.querySelector(`[data-tab="${tabName}"]`).classList.add('active');
+            
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+            document.getElementById(`${tabName}-tab`).classList.add('active');
+        }
+
+        function filterAlerts() {
+            const levelFilter = document.getElementById('levelFilter').value;
+            const statusFilter = document.getElementById('statusFilter').value;
+            const timeFilter = document.getElementById('timeFilter').value;
+            const searchInput = document.getElementById('searchInput').value.toLowerCase();
+            
+            filteredAlerts = allAlerts.filter(alert => {
+                if (levelFilter !== 'all' && alert.level !== levelFilter) return false;
+                if (statusFilter !== 'all' && alert.status !== statusFilter) return false;
+                
+                const now = new Date();
+                const alertDate = new Date(alert.time);
+                const hoursDiff = (now - alertDate) / (1000 * 60 * 60);
+                
+                if (timeFilter === 'today' && hoursDiff > 24) return false;
+                if (timeFilter === 'week' && hoursDiff > 168) return false;
+                if (timeFilter === 'month' && hoursDiff > 720) return false;
+                
+                if (searchInput && !alert.stockCode.toLowerCase().includes(searchInput) && 
+                    !alert.stockName.toLowerCase().includes(searchInput)) return false;
+                
+                return true;
+            });
+            
+            currentPage = 1;
+            renderAlertList();
+        }
+
+        function changePage(delta) {
+            currentPage += delta;
+            renderAlertList();
+        }
+
+        function handleAlert(id) {
+            const alert = allAlerts.find(a => a.id === id);
+            if (alert) {
+                alert.status = 'handled';
+                filterAlerts();
+                updateStats();
+            }
+        }
+
+        function ignoreAlert(id) {
+            const alert = allAlerts.find(a => a.id === id);
+            if (alert) {
+                alert.status = 'ignored';
+                filterAlerts();
+                updateStats();
+            }
+        }
+
+        function showAlertDetail(id) {
+            const alert = allAlerts.find(a => a.id === id);
+            if (!alert) return;
+            
+            const modalContent = document.getElementById('alertDetailContent');
+            modalContent.innerHTML = `
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>预警级别：</strong>
+                        <span class="badge ${alert.level === 'high' ? 'bg-danger' : alert.level === 'medium' ? 'bg-warning' : 'bg-success'}">
+                            ${alert.level === 'high' ? '高级' : alert.level === 'medium' ? '中级' : '低级'}
+                        </span>
+                    </div>
+                    <div class="col-6">
+                        <strong>处理状态：</strong>
+                        <span>${alert.status === 'pending' ? '待处理' : alert.status === 'handled' ? '已处理' : '已忽略'}</span>
+                    </div>
+                </div>
+                <div class="row mb-3">
+                    <div class="col-6">
+                        <strong>股票代码：</strong>
+                        <span>${alert.stockCode}</span>
+                    </div>
+                    <div class="col-6">
+                        <strong>股票名称：</strong>
+                        <span>${alert.stockName}</span>
+                    </div>
+                </div>
+                <div class="mb-3">
+                    <strong>触发原因：</strong>
+                    <p class="mt-2">${alert.reason}</p>
+                </div>
+                <div class="mb-3">
+                    <strong>预警时间：</strong>
+                    <p class="mt-2">${new Date(alert.time).toLocaleString('zh-CN')}</p>
+                </div>
+                <div class="mb-3">
+                    <strong>详细说明：</strong>
+                    <p class="mt-2">${alert.details}</p>
+                </div>
+            `;
+            
+            const modal = new bootstrap.Modal(document.getElementById('alertDetailModal'));
+            modal.show();
+        }
+
+        function toggleRule(id) {
+            const rule = alertRules.find(r => r.id === id);
+            if (rule) {
+                rule.active = !rule.active;
+                renderRules();
+            }
+        }
+
+        function saveRuleThreshold(id) {
+            const rule = alertRules.find(r => r.id === id);
+            const input = document.getElementById(`threshold-${id}`);
+            if (rule && input) {
+                rule.threshold = parseFloat(input.value);
+                alert('规则阈值已保存！');
+            }
+        }
+
+        function showAddRuleModal() {
+            alert('添加规则功能开发中...');
+        }
+
+        function updateStats() {
+            const todayAlerts = allAlerts.filter(a => {
+                const now = new Date();
+                const alertDate = new Date(a.time);
+                const hoursDiff = (now - alertDate) / (1000 * 60 * 60);
+                return hoursDiff <= 24;
+            });
+            
+            document.getElementById('totalAlerts').textContent = todayAlerts.length;
+            document.getElementById('highAlerts').textContent = todayAlerts.filter(a => a.level === 'high').length;
+            document.getElementById('pendingAlerts').textContent = todayAlerts.filter(a => a.status === 'pending').length;
+            document.getElementById('handledAlerts').textContent = todayAlerts.filter(a => a.status === 'handled').length;
+        }
+
+        function refreshData() {
+            const refreshBtn = document.getElementById('refreshBtn');
+            const loadingOverlay = document.getElementById('loadingOverlay');
+            
+            refreshBtn.classList.add('refreshing');
+            loadingOverlay.style.display = 'flex';
+            
+            setTimeout(() => {
+                generateMockAlerts();
+                renderLatestAlerts();
+                renderAlertList();
+                updateStats();
+                
+                refreshBtn.classList.remove('refreshing');
+                loadingOverlay.style.display = 'none';
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

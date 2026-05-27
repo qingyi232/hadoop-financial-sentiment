@@ -1,0 +1,9 @@
+{
+  "id": "alert_10",
+  "type": "liquidity_risk",
+  "severity": "medium",
+  "description": "流动性风险",
+  "message": "市场成交量持续萎缩，流动性风险增加",
+  "timestamp": "2026-01-05T19:26:06.722293",
+  "resolved": false
+}

@@ -1,0 +1,11 @@
+{
+  "id": "market_10_0",
+  "source": "market",
+  "stock_code": "000001",
+  "stock_name": "平安银行",
+  "price": 10.15,
+  "change": -0.05,
+  "change_percent": -0.49,
+  "volume": 6761466,
+  "timestamp": "2025-12-16T06:39:28.404754"
+}
